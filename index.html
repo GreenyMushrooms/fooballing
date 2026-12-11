@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101214">
-  <meta name="description" content="Fooballs League — live 1v1 and 2v2 rankings, match tracking and predictions.">
-  <title>Fooballs League</title>
+  <meta name="description" content="Ligue Fooballs — classements 1v1 et 2v2, suivi des matchs et pronostics en direct.">
+  <title>Fooballs — Ligue</title>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <!-- Firebase browser configuration. Replace these six values with the config
        shown in Firebase Console > Project settings > Your apps > Web app.
@@ -30,76 +30,76 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><h1>Fooballs</h1><span>LEAGUE</span></div>
+      <div class="brand"><h1>Fooballs</h1><span>LIGUE</span></div>
       <div class="top-actions">
-        <div class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Connecting</span></div>
+        <div class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">Connexion…</span></div>
         <span class="admin-user hidden" id="adminUser"></span>
-        <button class="btn ghost" id="adminButton">Admin sign in</button>
+        <button class="btn ghost" id="adminButton">Connexion admin</button>
       </div>
     </header>
 
     <section class="intro">
-      <div><h2>League table</h2><p>Results, ratings and live scores.</p></div>
+      <div><h2>Classement général</h2><p>Résultats, classements Elo et scores en direct.</p></div>
     </section>
 
     <div class="stats">
-      <div class="stat"><div class="label">Players</div><div class="value" id="statPlayers">—</div></div>
-      <div class="stat"><div class="label">1v1 matches</div><div class="value" id="statSingles">—</div></div>
-      <div class="stat"><div class="label">2v2 matches</div><div class="value" id="statDoubles">—</div></div>
+      <div class="stat"><div class="label">Joueurs</div><div class="value" id="statPlayers">—</div></div>
+      <div class="stat"><div class="label">Matchs 1v1</div><div class="value" id="statSingles">—</div></div>
+      <div class="stat"><div class="label">Matchs 2v2</div><div class="value" id="statDoubles">—</div></div>
     </div>
 
     <div id="setupBanner" class="setup-banner hidden"></div>
 
     <section class="live-card" id="liveCard">
-      <div class="live-head"><div class="live-label"><i class="dot" id="liveDot"></i><span id="liveHeading">LIVE MATCH</span></div><div class="row"><span class="muted tiny" id="liveSub"></span><button class="btn primary small hidden" id="startLiveButton">Start match</button></div></div>
-      <div id="liveContent" class="live-empty">No match in progress.</div>
+      <div class="live-head"><div class="live-label"><i class="dot" id="liveDot"></i><span id="liveHeading">MATCH EN DIRECT</span></div><div class="row"><span class="muted tiny" id="liveSub"></span><button class="btn primary small hidden" id="startLiveButton">Démarrer un match</button></div></div>
+      <div id="liveContent" class="live-empty">Aucun match en cours.</div>
     </section>
 
-    <nav class="tabs" aria-label="Main navigation">
-      <button class="tab active" data-view="rankings">Rankings</button>
-      <button class="tab" data-view="matches">Matches</button>
-      <button class="tab" data-view="predict">Predictions</button>
-      <button class="tab" data-view="players">Players</button>
+    <nav class="tabs" aria-label="Navigation principale">
+      <button class="tab active" data-view="rankings">Classement</button>
+      <button class="tab" data-view="matches">Matchs</button>
+      <button class="tab" data-view="predict">Pronostics</button>
+      <button class="tab" data-view="players">Joueurs</button>
     </nav>
 
     <section class="view active" id="view-rankings">
-      <div class="section-head"><div><h3>Player rankings</h3><div class="muted tiny">Ratings are kept separately for each format.</div></div><div class="mode-switch" id="rankingMode"><button class="active" data-mode="1v1">1v1</button><button data-mode="2v2">2v2</button></div></div>
+      <div class="section-head"><div><h3>Classement des joueurs</h3><div class="muted tiny">Les classements Elo sont distincts pour chaque format.</div></div><div class="mode-switch" id="rankingMode"><button class="active" data-mode="1v1">1v1</button><button data-mode="2v2">2v2</button></div></div>
       <div class="card" style="padding:5px 13px">
-        <div class="table-wrap"><table><thead><tr><th>#</th><th>Player</th><th>Elo</th><th>W–L–D</th><th>Win %</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
-        <div class="empty hidden" id="rankEmpty">No players yet.</div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Joueur</th><th>Elo</th><th>V–D–N</th><th>Taux de victoire</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
+        <div class="empty hidden" id="rankEmpty">Aucun joueur pour le moment.</div>
       </div>
       <div class="card">
-        <div class="section-head"><h3>Recent matches</h3><button class="btn small ghost" data-goto="matches">View all</button></div>
-        <div class="match-list" id="recentMatches"></div><div class="empty hidden" id="recentEmpty">No matches have been saved.</div>
+        <div class="section-head"><h3>Matchs récents</h3><button class="btn small ghost" data-goto="matches">Tout afficher</button></div>
+        <div class="match-list" id="recentMatches"></div><div class="empty hidden" id="recentEmpty">Aucun match enregistré.</div>
       </div>
     </section>
 
     <section class="view" id="view-matches">
-      <div class="section-head"><div><h3>Match history</h3><div class="muted tiny">Saved results and Elo changes.</div></div><button class="btn primary small admin-only hidden" id="startMatchTop">Start match</button></div>
-      <div class="card"><div class="match-list" id="allMatches"></div><div class="empty hidden" id="matchesEmpty">No matches have been saved.</div></div>
+      <div class="section-head"><div><h3>Historique des matchs</h3><div class="muted tiny">Résultats enregistrés et variations Elo.</div></div><button class="btn primary small admin-only hidden" id="startMatchTop">Démarrer un match</button></div>
+      <div class="card"><div class="match-list" id="allMatches"></div><div class="empty hidden" id="matchesEmpty">Aucun match enregistré.</div></div>
     </section>
 
     <section class="view" id="view-predict">
-      <div class="section-head"><div><h3>Match predictions</h3><div class="muted tiny">Uses ratings from the selected format only.</div></div></div>
-      <div class="mode-switch" id="predictMode"><button class="active" data-mode="1v1">1v1 prediction</button><button data-mode="2v2">2v2 prediction</button></div>
+      <div class="section-head"><div><h3>Pronostics des matchs</h3><div class="muted tiny">Utilise uniquement le classement Elo du format sélectionné.</div></div></div>
+      <div class="mode-switch" id="predictMode"><button class="active" data-mode="1v1">Pronostic 1v1</button><button data-mode="2v2">Pronostic 2v2</button></div>
       <div class="predict-grid">
-        <div class="team-box"><h4>BLUE TEAM</h4><div class="field"><label for="pA1">PLAYER 1</label><select id="pA1"></select></div><div class="field hidden" id="pA2Wrap"><label for="pA2">PLAYER 2</label><select id="pA2"></select></div></div>
-        <div class="team-box"><h4>RED TEAM</h4><div class="field"><label for="pB1">PLAYER 1</label><select id="pB1"></select></div><div class="field hidden" id="pB2Wrap"><label for="pB2">PLAYER 2</label><select id="pB2"></select></div></div>
+        <div class="team-box"><h4>ÉQUIPE BLEUE</h4><div class="field"><label for="pA1">JOUEUR 1</label><select id="pA1"></select></div><div class="field hidden" id="pA2Wrap"><label for="pA2">JOUEUR 2</label><select id="pA2"></select></div></div>
+        <div class="team-box"><h4>ÉQUIPE ROUGE</h4><div class="field"><label for="pB1">JOUEUR 1</label><select id="pB1"></select></div><div class="field hidden" id="pB2Wrap"><label for="pB2">JOUEUR 2</label><select id="pB2"></select></div></div>
       </div>
       <div class="probabilities">
-        <div class="prob"><div class="prob-label">BLUE WIN CHANCE</div><div class="prob-value" id="chanceA">—</div><div class="prob-detail" id="teamARating">Choose players</div><div class="bar"><span id="barA" style="width:50%"></span></div></div>
-        <div class="prob"><div class="prob-label">RED WIN CHANCE</div><div class="prob-value" id="chanceB">—</div><div class="prob-detail" id="teamBRating">Choose players</div><div class="bar"><span id="barB" style="width:50%"></span></div></div>
+        <div class="prob"><div class="prob-label">CHANCE DE VICTOIRE — BLEU</div><div class="prob-value" id="chanceA">—</div><div class="prob-detail" id="teamARating">Choisissez les joueurs</div><div class="bar"><span id="barA" style="width:50%"></span></div></div>
+        <div class="prob"><div class="prob-label">CHANCE DE VICTOIRE — ROUGE</div><div class="prob-value" id="chanceB">—</div><div class="prob-detail" id="teamBRating">Choisissez les joueurs</div><div class="bar"><span id="barB" style="width:50%"></span></div></div>
       </div>
-      <p class="projection" id="projectionNote">Projected results are estimates over 10 similar matches. Draws are not included in the projection.</p>
+      <p class="projection" id="projectionNote">Les résultats projetés sont des estimations sur 10 matchs similaires. Les matchs nuls ne sont pas inclus dans cette projection.</p>
     </section>
 
     <section class="view" id="view-players">
-      <div class="section-head"><div><h3>Players</h3><div class="muted tiny">Individual ratings and records by format.</div></div><button class="btn primary small admin-only hidden" id="addPlayerButton">Add player</button></div>
-      <div class="card" style="padding:5px 13px"><div class="table-wrap"><table><thead><tr><th>Player</th><th>1v1 Elo</th><th>2v2 Elo</th><th>Matches 1v1 / 2v2</th></tr></thead><tbody id="playerRows"></tbody></table></div><div class="empty hidden" id="playersEmpty">No players have been added.</div></div>
-      <p class="players-note">Ratings start at 1000 in each format. Only saved matches affect ratings.</p>
+      <div class="section-head"><div><h3>Joueurs</h3><div class="muted tiny">Classement individuel et statistiques par format.</div></div><button class="btn primary small admin-only hidden" id="addPlayerButton">Ajouter un joueur</button></div>
+      <div class="card" style="padding:5px 13px"><div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Elo 1v1</th><th>Elo 2v2</th><th>Matchs 1v1 / 2v2</th></tr></thead><tbody id="playerRows"></tbody></table></div><div class="empty hidden" id="playersEmpty">Aucun joueur n’a été ajouté.</div></div>
+      <p class="players-note">Chaque format commence à 1 000 Elo. Seuls les matchs enregistrés modifient les classements.</p>
     </section>
 
-    <footer class="footer"><span>FOOBALLS LEAGUE · ELO RATINGS</span><span id="footerText">Shared league · Live updates</span></footer>
+    <footer class="footer"><span>FOOBALLS · CLASSEMENTS ELO</span><span id="footerText">Ligue partagée · Mises à jour en direct</span></footer>
   </main>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true"><div class="modal" id="modalContent"></div></div>
@@ -147,11 +147,11 @@
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const isAdmin = () => Boolean(user && userIsAdmin);
     const expected = (a,b) => 1 / (1 + Math.pow(10, (b-a)/400));
-    const fmtDate = value => new Date(value).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+    const fmtDate = value => new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
     const playerById = id => players.find(p => p.id === id);
-    const names = ids => (ids || []).map(id => playerById(id)?.name || 'Unknown player').join(' + ');
+    const names = ids => (ids || []).map(id => playerById(id)?.name || 'Joueur inconnu').join(' + ');
     const allUnique = arr => new Set(arr).size === arr.length;
-    const canUse = () => { if (!isAdmin()) { toast('Admin access required.'); return false; } return true; };
+    const canUse = () => { if (!isAdmin()) { toast('Accès administrateur requis.'); return false; } return true; };
     function toast(message){ const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800); }
     function setConnection(state,label){$('connectionDot').className='dot '+state;$('connectionText').textContent=label;}
     function openModal(html){$('modalContent').innerHTML=html;$('modalBackdrop').classList.add('open');}
@@ -160,8 +160,8 @@
     function updateReadyState(name){
       readyStreams.add(name);
       if(readyStreams.size===3){
-        setConnection('live','Live updates');
-        $('footerText').textContent='Shared league · Live updates';
+        setConnection('live','Mises à jour en direct');
+        $('footerText').textContent='Ligue partagée · Mises à jour en direct';
         $('setupBanner').classList.add('hidden');
       }
     }
@@ -181,10 +181,10 @@
     }
     function handleListenError(error){
       console.error('Firestore listener error:',error);
-      setConnection('offline','Connection issue');
+      setConnection('offline','Problème de connexion');
       $('setupBanner').classList.remove('hidden');
-      $('setupBanner').textContent='Could not read the shared league. Check that Firestore is enabled and firestore.rules have been deployed.';
-      toast('Could not load live league data.');
+      $('setupBanner').textContent='Impossible de lire les données de la ligue. Vérifiez que Firestore est activé et que les règles Firestore ont été publiées.';
+      toast('Impossible de charger les données de la ligue.');
     }
 
     function deriveRatings(){
@@ -216,22 +216,22 @@
       $('startMatchTop').classList.toggle('hidden',!isAdmin());
     }
     function renderAdmin(){
-      $('adminButton').textContent=isAdmin()?'Sign out':(user?'Switch Google account':'Admin sign in');
+      $('adminButton').textContent=isAdmin()?'Se déconnecter':(user?'Changer de compte Google':'Connexion admin');
       $('startLiveButton').classList.toggle('hidden',!isAdmin()||Boolean(liveMatch));
-      $('adminUser').textContent=isAdmin()?'Admin access enabled':' ';
+      $('adminUser').textContent=isAdmin()?'Accès administrateur activé':' ';
       $('adminUser').classList.toggle('hidden',!isAdmin());
       $('adminButton').disabled=!hasConfig;
-      $('adminButton').title=!hasConfig?'Configure Firebase first':'';
+      $('adminButton').title=!hasConfig?'Configurez Firebase pour commencer.':'';
     }
     function renderLive(){
       const root=$('liveContent');$('liveDot').className='dot'+(liveMatch?' live':'');
-      if(!liveMatch){$('liveHeading').textContent='LIVE MATCH';$('liveSub').textContent='';root.innerHTML='<div class="live-empty">No match in progress.</div>';return;}
-      $('liveHeading').textContent='LIVE MATCH';$('liveSub').textContent=(liveMatch.mode||'').toUpperCase()+' · FIRST TO '+liveMatch.goal_cap;
+      if(!liveMatch){$('liveHeading').textContent='MATCH EN DIRECT';$('liveSub').textContent='';root.innerHTML='<div class="live-empty">Aucun match en cours.</div>';return;}
+      $('liveHeading').textContent='MATCH EN DIRECT';$('liveSub').textContent=(liveMatch.mode||'').toUpperCase()+' · PREMIER À '+liveMatch.goal_cap;
       const a=names(liveMatch.team_a||[]),b=names(liveMatch.team_b||[]),reached=Math.max(liveMatch.score_a,liveMatch.score_b)>=liveMatch.goal_cap;
-      root.innerHTML=`<div class="live-game"><div class="live-side"><div class="side-tag blue">BLUE</div><div class="live-team">${escapeHtml(a)}</div></div><div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">FIRST TO ${liveMatch.goal_cap}</div></div><div class="live-side right"><div class="side-tag red">RED</div><div class="live-team">${escapeHtml(b)}</div></div></div>
-      ${isAdmin()?`<div class="score-controls"><div class="control-team blue"><span class="control-name">BLUE · ${escapeHtml(a)}</span><div class="score-buttons"><button class="score-button blue" data-score="A" data-change="-1" aria-label="Blue minus one">−</button><button class="score-button blue" data-score="A" data-change="1" aria-label="Blue plus one">+</button></div></div><div class="control-team red"><span class="control-name">RED · ${escapeHtml(b)}</span><div class="score-buttons"><button class="score-button red" data-score="B" data-change="-1" aria-label="Red minus one">−</button><button class="score-button red" data-score="B" data-change="1" aria-label="Red plus one">+</button></div></div></div>
-      <div class="live-admin"><div class="cap-edit"><div class="field"><label for="capInput">GOAL CAP</label><input id="capInput" type="number" min="1" max="99" value="${liveMatch.goal_cap}"></div><button class="btn small" id="saveCap">Update cap</button></div><div class="row"><button class="btn danger small" id="cancelLive">Cancel match</button><button class="btn primary small" id="saveLive">Save match</button></div></div>
-      ${reached?'<div class="target-note">Goal reached. Save the result, or raise the cap to keep playing.</div>':''}`:''}`;
+      root.innerHTML=`<div class="live-game"><div class="live-side"><div class="side-tag blue">BLEU</div><div class="live-team">${escapeHtml(a)}</div></div><div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">PREMIER À ${liveMatch.goal_cap} POINTS</div></div><div class="live-side right"><div class="side-tag red">ROUGE</div><div class="live-team">${escapeHtml(b)}</div></div></div>
+      ${isAdmin()?`<div class="score-controls"><div class="control-team blue"><span class="control-name">BLEU · ${escapeHtml(a)}</span><div class="score-buttons"><button class="score-button blue" data-score="A" data-change="-1" aria-label="Retirer un point à l’équipe bleue">−</button><button class="score-button blue" data-score="A" data-change="1" aria-label="Ajouter un point à l’équipe bleue">+</button></div></div><div class="control-team red"><span class="control-name">ROUGE · ${escapeHtml(b)}</span><div class="score-buttons"><button class="score-button red" data-score="B" data-change="-1" aria-label="Retirer un point à l’équipe rouge">−</button><button class="score-button red" data-score="B" data-change="1" aria-label="Ajouter un point à l’équipe rouge">+</button></div></div></div>
+      <div class="live-admin"><div class="cap-edit"><div class="field"><label for="capInput">SCORE CIBLE</label><input id="capInput" type="number" min="1" max="99" value="${liveMatch.goal_cap}"></div><button class="btn small" id="saveCap">Modifier le score cible</button></div><div class="row"><button class="btn danger small" id="cancelLive">Annuler le match</button><button class="btn primary small" id="saveLive">Enregistrer le match</button></div></div>
+      ${reached?'<div class="target-note">Objectif atteint. Enregistrez le résultat ou augmentez le score cible pour continuer.</div>':''}`:''}`;
       if(isAdmin()){
         root.querySelectorAll('[data-score]').forEach(btn=>btn.addEventListener('click',()=>changeScore(btn.dataset.score,Number(btn.dataset.change))));
         $('saveCap').onclick=saveCap;$('saveLive').onclick=saveLiveMatch;$('cancelLive').onclick=cancelLiveMatch;
@@ -249,9 +249,9 @@
       $('playersEmpty').classList.toggle('hidden',players.length>0);
     }
     function matchCard(m){
-      const draw=m.score_a===m.score_b,win=draw?'DRAW':m.score_a>m.score_b?'BLUE':'RED';
+      const draw=m.score_a===m.score_b,win=draw?'NUL':m.score_a>m.score_b?'BLEU':'ROUGE';
       const d=Math.round(m.delta||0),da=d>=0?`+${d}`:`${d}`,db=-d>=0?`+${-d}`:`${-d}`;
-      return `<div class="match-row"><div class="match-top"><span class="match-mode">${m.mode} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Draw':`Winner: ${escapeHtml(names(win==='BLUE'?m.team_a:m.team_b))}`}</span><span>Blue ${da} Elo · Red ${db} Elo</span></div></div>`;
+      return `<div class="match-row"><div class="match-top"><span class="match-mode">${m.mode} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} </span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div></div>`;
     }
     function renderMatches(computed){
       const newest=[...computed].sort((a,b)=>new Date(b.played_at)-new Date(a.played_at));
@@ -260,7 +260,7 @@
     }
     function fillPlayerSelect(id,selected){
       const select=$(id);if(!select)return;const old=selected??select.value;
-      select.innerHTML='<option value="">Select player…</option>'+[...players].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+      select.innerHTML='<option value="">Sélectionner un joueur…</option>'+[...players].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
       if(players.some(p=>p.id===old))select.value=old;
     }
     function updatePredictor(stats=deriveRatings().stats){
@@ -269,29 +269,29 @@
       ['pA1','pA2','pB1','pB2'].forEach(id=>fillPlayerSelect(id));
       const a=[$('pA1').value],b=[$('pB1').value];if(doubles){a.push($('pA2').value);b.push($('pB2').value);}
       const valid=a.every(Boolean)&&b.every(Boolean)&&allUnique([...a,...b]);
-      if(!valid){$('chanceA').textContent='—';$('chanceB').textContent='—';$('teamARating').textContent='Choose different players';$('teamBRating').textContent='Choose different players';$('barA').style.width='50%';$('barB').style.width='50%';$('projectionNote').textContent=`Choose ${doubles?'four':'two'} different players to calculate a ${predictMode} prediction.`;return;}
+      if(!valid){$('chanceA').textContent='—';$('chanceB').textContent='—';$('teamARating').textContent='Choisissez des joueurs différents';$('teamBRating').textContent='Choisissez des joueurs différents';$('barA').style.width='50%';$('barB').style.width='50%';$('projectionNote').textContent=`Choisissez ${doubles?'quatre':'deux'} joueurs différents pour calculer un pronostic ${predictMode}.`;return;}
       const ra=a.reduce((s,id)=>s+stats[id][predictMode].rating,0)/a.length,rb=b.reduce((s,id)=>s+stats[id][predictMode].rating,0)/b.length,p=expected(ra,rb),q=1-p,pa=Math.round(p*100),pb=100-pa;
-      $('chanceA').textContent=pa+'%';$('chanceB').textContent=pb+'%';$('teamARating').textContent=`Average ${predictMode} Elo: ${Math.round(ra)}`;$('teamBRating').textContent=`Average ${predictMode} Elo: ${Math.round(rb)}`;$('barA').style.width=pa+'%';$('barB').style.width=pb+'%';
-      $('projectionNote').textContent=`Based on ${predictMode} Elo: over 10 similar matches, Blue is projected to win about ${Math.round(p*10)} and Red about ${Math.round(q*10)}. This is an estimate, not a guarantee.`;
+      $('chanceA').textContent=pa+'%';$('chanceB').textContent=pb+'%';$('teamARating').textContent=`Elo moyen ${predictMode} : ${Math.round(ra)}`;$('teamBRating').textContent=`Elo moyen ${predictMode} : ${Math.round(rb)}`;$('barA').style.width=pa+'%';$('barB').style.width=pb+'%';
+      $('projectionNote').textContent=`Selon le classement Elo ${predictMode}, sur 10 matchs similaires, l’équipe bleue devrait gagner environ ${Math.round(p*10)} matchs et l’équipe rouge environ ${Math.round(q*10)}. Il s’agit d’une estimation, pas d’une garantie.`;
     }
 
-    function playerOptionsHtml(){return '<option value="">Choose player…</option>'+[...players].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');}
+    function playerOptionsHtml(){return '<option value="">Choisir un joueur…</option>'+[...players].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');}
     function addPlayerModal(){
       if(!canUse())return;
-      openModal(`<h3>Add player</h3><div class="sub">A new player starts at 1000 Elo in both formats.</div><div class="field"><label for="newPlayerName">PLAYER NAME</label><input id="newPlayerName" maxlength="28" placeholder="Name" autocomplete="off"></div><div class="modal-actions"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="confirmAddPlayer">Add player</button></div>`);
+      openModal(`<h3>Ajouter un joueur</h3><div class="sub">Un nouveau joueur commence à 1 000 Elo dans les deux formats.</div><div class="field"><label for="newPlayerName">NOM DU JOUEUR</label><input id="newPlayerName" maxlength="28" placeholder="Nom" autocomplete="off"></div><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmAddPlayer">Ajouter le joueur</button></div>`);
       $('cancelModal').onclick=closeModal;
       $('confirmAddPlayer').onclick=async()=>{
         const name=$('newPlayerName').value.trim();
-        if(!name)return toast('Enter a player name.');
-        if(players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return toast('That player already exists.');
+        if(!name)return toast('Saisissez un nom de joueur.');
+        if(players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return toast('Ce joueur existe déjà.');
         await write(async()=>addDoc(collection(db,'players'),{name,created_at:new Date().toISOString()}));
         closeModal();
       };
       $('newPlayerName').focus();
     }
     function startMatchModal(){
-      if(!canUse())return;if(liveMatch)return toast('There is already a live match.');if(players.length<2)return toast('Add at least two players first.');
-      openModal(`<h3>Start match</h3><div class="sub">Choose teams and a target score. You can change the target while playing.</div><div class="field"><label for="startMode">FORMAT</label><select id="startMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="two-col"><div class="team-box"><h4 style="color:#73a4ff">BLUE TEAM</h4><div class="field"><label>PLAYER 1</label><select id="startA1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startA2Wrap"><label>PLAYER 2</label><select id="startA2">${playerOptionsHtml()}</select></div></div><div class="team-box"><h4 style="color:#ff888e">RED TEAM</h4><div class="field"><label>PLAYER 1</label><select id="startB1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startB2Wrap"><label>PLAYER 2</label><select id="startB2">${playerOptionsHtml()}</select></div></div></div><div class="field" style="margin-top:13px;max-width:170px"><label for="startCap">FIRST TO</label><input id="startCap" type="number" min="1" max="99" value="5"></div><div class="modal-actions"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="confirmStart">Start match</button></div>`);
+      if(!canUse())return;if(liveMatch)return toast('Un match est déjà en cours.');if(players.length<2)return toast('Ajoutez au moins deux joueurs pour commencer.');
+      openModal(`<h3>Démarrer un match</h3><div class="sub">Choisissez les équipes et le score à atteindre. Vous pourrez modifier le score cible pendant le match.</div><div class="field"><label for="startMode">TYPE DE MATCH</label><select id="startMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="two-col"><div class="team-box"><h4 style="color:#73a4ff">ÉQUIPE BLEUE</h4><div class="field"><label>JOUEUR 1</label><select id="startA1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startA2Wrap"><label>JOUEUR 2</label><select id="startA2">${playerOptionsHtml()}</select></div></div><div class="team-box"><h4 style="color:#ff888e">ÉQUIPE ROUGE</h4><div class="field"><label>JOUEUR 1</label><select id="startB1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startB2Wrap"><label>JOUEUR 2</label><select id="startB2">${playerOptionsHtml()}</select></div></div></div><div class="field" style="margin-top:13px;max-width:170px"><label for="startCap">SCORE À ATTEINDRE</label><input id="startCap" type="number" min="1" max="99" value="5"></div><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmStart">Démarrer le match</button></div>`);
       $('cancelModal').onclick=closeModal;
       const update=()=>{const dbl=$('startMode').value==='2v2';$('startA2Wrap').classList.toggle('hidden',!dbl);$('startB2Wrap').classList.toggle('hidden',!dbl);};
       $('startMode').onchange=update;
@@ -299,12 +299,12 @@
         const mode=$('startMode').value,teamA=[$('startA1').value],teamB=[$('startB1').value];
         if(mode==='2v2'){teamA.push($('startA2').value);teamB.push($('startB2').value);}
         const cap=Number($('startCap').value);
-        if(teamA.some(x=>!x)||teamB.some(x=>!x))return toast('Choose every player.');
-        if(!allUnique([...teamA,...teamB]))return toast('A player can only appear once.');
-        if(!Number.isInteger(cap)||cap<1||cap>99)return toast('Goal cap must be from 1 to 99.');
+        if(teamA.some(x=>!x)||teamB.some(x=>!x))return toast('Sélectionnez tous les joueurs.');
+        if(!allUnique([...teamA,...teamB]))return toast('Un joueur ne peut être sélectionné qu’une seule fois.');
+        if(!Number.isInteger(cap)||cap<1||cap>99)return toast('Le score cible doit être compris entre 1 et 99.');
         await write(async()=>runTransaction(db,async tx=>{
           const ref=liveRef(),snap=await tx.get(ref);
-          if(snap.exists())throw new Error('There is already a live match.');
+          if(snap.exists())throw new Error('Un match est déjà en cours.');
           tx.set(ref,{mode,team_a:teamA,team_b:teamB,score_a:0,score_b:0,goal_cap:cap,started_at:new Date().toISOString(),updated_at:new Date().toISOString()});
         }));
         closeModal();
@@ -314,34 +314,34 @@
       if(!canUse()||writing)return;
       writing=true;
       try{await action();}
-      catch(err){console.error(err);toast(err.message||'Could not save that change.');}
+      catch(err){console.error(err);if(err?.code==='permission-denied')toast('Autorisation refusée. Vérifiez que votre compte est administrateur et que les règles Firestore sont publiées.');else toast(err.message||'Impossible d’enregistrer cette modification.');}
       finally{writing=false;}
     }
     async function changeScore(side,change){
       if(!canUse()||!liveMatch)return;
       await write(async()=>runTransaction(db,async tx=>{
-        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('The live match has ended.');
+        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
         const current=snap.data(),key=side==='A'?'score_a':'score_b',next=Number(current[key])+change;
         if(next<0)return;
-        if(change>0&&Math.max(current.score_a,current.score_b)>=current.goal_cap)throw new Error('Raise the goal cap before adding another point.');
+        if(change>0&&Math.max(current.score_a,current.score_b)>=current.goal_cap)throw new Error('Augmentez le score cible avant d’ajouter un point.');
         tx.update(ref,{[key]:next,updated_at:new Date().toISOString()});
       }));
     }
     async function saveCap(){
       if(!canUse()||!liveMatch)return;
-      const cap=Number($('capInput').value);if(!Number.isInteger(cap)||cap<1||cap>99)return toast('Goal cap must be from 1 to 99.');
+      const cap=Number($('capInput').value);if(!Number.isInteger(cap)||cap<1||cap>99)return toast('Le score cible doit être compris entre 1 et 99.');
       await write(async()=>runTransaction(db,async tx=>{
-        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('The live match has ended.');
+        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
         tx.update(ref,{goal_cap:cap,updated_at:new Date().toISOString()});
       }));
     }
     async function saveLiveMatch(){
       if(!canUse()||!liveMatch)return;
       const scoreA=liveMatch.score_a,scoreB=liveMatch.score_b;
-      const result=scoreA===scoreB?'a draw':scoreA>scoreB?`${names(liveMatch.team_a)} win`:`${names(liveMatch.team_b)} win`;
-      if(!confirm(`Save ${scoreA}–${scoreB} as ${result}? This will update ${liveMatch.mode} Elo.`))return;
+      const result=scoreA===scoreB?'match nul':scoreA>scoreB?`${names(liveMatch.team_a)} gagne`:`${names(liveMatch.team_b)} gagne`;
+      if(!confirm(`Enregistrer le score ${scoreA}–${scoreB} (${result}) ? Le classement Elo ${liveMatch.mode} sera mis à jour.`))return;
       await write(async()=>runTransaction(db,async tx=>{
-        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('The live match has already been saved or cancelled.');
+        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Ce match a déjà été enregistré ou annulé.');
         const current=snap.data(),matchRef=doc(collection(db,'matches'));
         tx.set(matchRef,{mode:current.mode,team_a:current.team_a,team_b:current.team_b,score_a:current.score_a,score_b:current.score_b,played_at:new Date().toISOString()});
         tx.delete(ref);
@@ -349,15 +349,15 @@
     }
     async function cancelLiveMatch(){
       if(!canUse()||!liveMatch)return;
-      if(!confirm('Cancel this live match? No Elo will be changed.'))return;
+      if(!confirm('Annuler ce match en cours ? Aucun classement Elo ne sera modifié.'))return;
       await write(async()=>deleteDoc(liveRef()));
     }
 
     async function adminLogin(){
-      if(!hasConfig){toast('Add your Firebase Web App settings in the Firebase configuration block near the top of index.html first.');return;}
+      if(!hasConfig){toast('Ajoutez d’abord les paramètres de votre application Web Firebase dans le bloc de configuration en haut de index.html.');return;}
       if(user){
-        try{await signOut(auth);user=null;userIsAdmin=false;render();toast('Signed out.');}
-        catch(error){console.error(error);toast('Could not sign out.');}
+        try{await signOut(auth);user=null;userIsAdmin=false;render();toast('Vous êtes déconnecté.');}
+        catch(error){console.error(error);toast('La déconnexion a échoué.');}
         return;
       }
       try{
@@ -370,20 +370,20 @@
       }catch(error){
         console.error('Google sign-in failed:', error.code, error.message, error);
         const code = error?.code || 'unknown-error';
-        let message = `Google sign-in failed (${code}).`;
-        if(code === 'auth/unauthorized-domain') message += ' Add greenymushrooms.github.io to Firebase Authentication > Settings > Authorized domains.';
-        else if(code === 'auth/popup-blocked') message += ' Allow pop-ups for this website and try again.';
-        else if(code === 'auth/popup-closed-by-user') message = 'The Google sign-in window was closed before finishing.';
-        else if(code === 'auth/operation-not-allowed') message += ' Enable Google as a sign-in provider in Firebase Authentication.';
-        else message += ` ${error?.message || 'Check Firebase Authentication settings.'}`;
+        let message = `Échec de la connexion Google (${code}).`;
+        if(code === 'auth/unauthorized-domain') message += ' Ajoutez greenymushrooms.github.io dans Firebase Authentication > Paramètres > Domaines autorisés.';
+        else if(code === 'auth/popup-blocked') message += ' Autorisez les fenêtres pop-up pour ce site, puis réessayez.';
+        else if(code === 'auth/popup-closed-by-user') message = 'La fenêtre de connexion Google a été fermée avant la fin.';
+        else if(code === 'auth/operation-not-allowed') message += ' Activez Google comme fournisseur de connexion dans Firebase Authentication.';
+        else message += ' Une erreur est survenue. Vérifiez les paramètres de connexion Google dans Firebase. Consultez la console du navigateur pour le détail technique.';
         toast(message);
       }
     }
     async function init(){
       if(!hasConfig||!auth||!db){
-        setConnection('offline','Setup required');
+        setConnection('offline','Configuration requise');
         $('setupBanner').classList.remove('hidden');
-        $('setupBanner').innerHTML='Add your Firebase Web App settings in the configuration block near the top of <strong>index.html</strong>, then enable Firestore and Google sign-in.';
+        $('setupBanner').innerHTML='Ajoutez les paramètres de votre application Web Firebase dans le bloc de configuration en haut de <strong>index.html</strong>, puis activez Firestore et la connexion Google.';
         render();return;
       }
       onAuthStateChanged(auth,currentUser=>{
@@ -394,12 +394,12 @@
           stopAdminWatch=onSnapshot(doc(db,'admins',currentUser.uid),snapshot=>{
             userIsAdmin=snapshot.exists();
             render();
-            if(!userIsAdmin)toast(`Signed in as ${currentUser.email || 'this Google account'}, but this account is not registered as an admin. Check that admins/${currentUser.uid} exists in Firestore.`);
+            if(!userIsAdmin)toast(`Connecté en tant que ${currentUser.email || 'ce compte Google'}, mais ce compte n’est pas déclaré comme administrateur. Vérifiez que le document admins/${currentUser.uid} existe dans Firestore.`);
           },error=>{
             console.error('Admin permission check failed:',error.code,error.message,error);
             userIsAdmin=false;
             render();
-            toast(`Signed in as ${currentUser.email || 'your Google account'}, but admin access could not be checked (${error.code || 'permission error'}). Check Firestore rules for admins/{uid}.`);
+            toast(`Connecté en tant que ${currentUser.email || 'votre compte Google'}, mais les droits administrateur n’ont pas pu être vérifiés (${error.code || 'erreur d’autorisation'}). Vérifiez les règles Firestore pour admins/{uid}.`);
           });
         }
         render();
@@ -425,14 +425,14 @@
       window.addEventListener('load', () => {
         navigator.serviceWorker.getRegistrations()
           .then(registrations => Promise.all(registrations.map(registration => registration.unregister())))
-          .catch(error => console.warn('Could not unregister the old Fooballs service worker:', error));
+          .catch(error => console.warn('Impossible de désinscrire l’ancien service worker Fooballs :', error));
       });
     }
     if ('caches' in window) {
       window.addEventListener('load', () => {
         caches.keys()
           .then(keys => Promise.all(keys.filter(key => key.startsWith('fooballs-')).map(key => caches.delete(key))))
-          .catch(error => console.warn('Could not clear old Fooballs cache:', error));
+          .catch(error => console.warn('Impossible de vider l’ancien cache Fooballs :', error));
       });
     }
   </script>
