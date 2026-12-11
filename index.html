@@ -13,13 +13,13 @@
   <script>
     window.FOOBALLS_CONFIG = {
       FIREBASE: {
-		apiKey: "AIzaSyCavbRccIdcqobpgedt5IlW5qyaPfbfTPE",
-		authDomain: "fooballs.firebaseapp.com",
-		projectId: "fooballs",
-		storageBucket: "fooballs.firebasestorage.app",
-		messagingSenderId: "298780559069",
-		appId: "1:298780559069:web:ad85e84850744340aebd34",
-		}
+        apiKey: "AIzaSyCavbRccIdcqobpgedt5IlW5qyaPfbfTPE",
+        authDomain: "fooballs.firebaseapp.com",
+        projectId: "fooballs",
+        storageBucket: "fooballs.firebasestorage.app",
+        messagingSenderId: "298780559069",
+        appId: "1:298780559069:web:ad85e84850744340aebd34"
+      }
     };
   </script>
   <style>
@@ -109,7 +109,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
       getAuth, GoogleAuthProvider, onAuthStateChanged,
-      signInWithRedirect, getRedirectResult, signOut
+      signInWithPopup, signOut
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
       getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
@@ -363,8 +363,21 @@
       try{
         const provider=new GoogleAuthProvider();
         provider.setCustomParameters({prompt:'select_account'});
-        await signInWithRedirect(auth,provider);
-      }catch(error){console.error(error);toast('Google sign-in failed. Check Firebase Authentication settings.');}
+        provider.setScopes(['email','profile']);
+        const result = await signInWithPopup(auth,provider);
+        // onAuthStateChanged performs the authoritative admins/{uid} check.
+        console.info('Google sign-in completed for:', result.user.email, 'UID:', result.user.uid);
+      }catch(error){
+        console.error('Google sign-in failed:', error.code, error.message, error);
+        const code = error?.code || 'unknown-error';
+        let message = `Google sign-in failed (${code}).`;
+        if(code === 'auth/unauthorized-domain') message += ' Add greenymushrooms.github.io to Firebase Authentication > Settings > Authorized domains.';
+        else if(code === 'auth/popup-blocked') message += ' Allow pop-ups for this website and try again.';
+        else if(code === 'auth/popup-closed-by-user') message = 'The Google sign-in window was closed before finishing.';
+        else if(code === 'auth/operation-not-allowed') message += ' Enable Google as a sign-in provider in Firebase Authentication.';
+        else message += ` ${error?.message || 'Check Firebase Authentication settings.'}`;
+        toast(message);
+      }
     }
     async function init(){
       if(!hasConfig||!auth||!db){
@@ -373,7 +386,6 @@
         $('setupBanner').innerHTML='Add your Firebase Web App settings in the configuration block near the top of <strong>index.html</strong>, then enable Firestore and Google sign-in.';
         render();return;
       }
-      try{await getRedirectResult(auth);}catch(error){console.error('Google redirect result:',error);toast('Could not complete Google sign-in.');}
       onAuthStateChanged(auth,currentUser=>{
         user=currentUser;
         userIsAdmin=false;
@@ -382,11 +394,12 @@
           stopAdminWatch=onSnapshot(doc(db,'admins',currentUser.uid),snapshot=>{
             userIsAdmin=snapshot.exists();
             render();
-            if(!userIsAdmin)toast('This Google account is not an admin.');
+            if(!userIsAdmin)toast(`Signed in as ${currentUser.email || 'this Google account'}, but this account is not registered as an admin. Check that admins/${currentUser.uid} exists in Firestore.`);
           },error=>{
-            console.error('Admin permission check failed:',error);
+            console.error('Admin permission check failed:',error.code,error.message,error);
             userIsAdmin=false;
             render();
+            toast(`Signed in as ${currentUser.email || 'your Google account'}, but admin access could not be checked (${error.code || 'permission error'}). Check Firestore rules for admins/{uid}.`);
           });
         }
         render();
