@@ -363,7 +363,7 @@
       try{
         const provider=new GoogleAuthProvider();
         provider.setCustomParameters({prompt:'select_account'});
-        provider.setScopes(['email','profile']);
+        // Firebase GoogleAuthProvider already requests the basic profile/email scopes.
         const result = await signInWithPopup(auth,provider);
         // onAuthStateChanged performs the authoritative admins/{uid} check.
         console.info('Google sign-in completed for:', result.user.email, 'UID:', result.user.uid);
