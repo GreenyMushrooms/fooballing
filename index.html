@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101214">
   <meta name="description" content="Ligue Fooballs — classements 1v1 et 2v2, suivi des matchs et pronostics en direct.">
   <title>Fooballs — Ligue</title>
-  <meta name="fooballs-version" content="attribution-des-buts-v1">
+  <meta name="fooballs-version" content="chronometre-undo-tournois-v1">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <!-- Firebase browser configuration. Replace these six values with the config
        shown in Firebase Console > Project settings > Your apps > Web app.
@@ -30,6 +30,31 @@
     .history-controls{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}.history-controls .field{margin:0;min-width:210px;max-width:290px;flex:1}.history-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.history-stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}.history-stat .label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.07em;text-transform:uppercase}.history-stat .value{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:3px}.history-stat .detail{font-size:10px;color:var(--muted);margin-top:2px}.chart-wrap{padding:10px 6px 4px;overflow:hidden}.elo-chart{display:block;width:100%;height:auto;min-height:180px}.chart-grid{stroke:#30363d;stroke-width:1}.chart-axis{fill:#8f99a3;font-size:10px}.chart-line{fill:none;stroke:#80aaff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot{fill:#80aaff;stroke:#111518;stroke-width:2}.history-list{display:flex;flex-direction:column}.history-entry{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:12px}.history-entry:last-child{border-bottom:0}.history-entry .date{color:var(--muted);font-size:10px}.history-entry .delta{font-weight:750;font-variant-numeric:tabular-nums}.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.record-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px;min-width:0}.record-card .kicker{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.07em;text-transform:uppercase}.record-card .value{font-size:19px;font-weight:800;margin:5px 0 2px;overflow-wrap:anywhere}.record-card .detail{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.rivalry-toolbar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}.rivalry-toolbar .field{margin:0;min-width:200px;flex:1;max-width:310px}.relation-switch{display:inline-flex;gap:3px;padding:3px;background:var(--surface2);border-radius:7px}.relation-switch button{border:0;border-radius:5px;padding:7px 10px;background:transparent;color:var(--muted);font-size:11px;font-weight:700}.relation-switch button.active{background:#343b43;color:var(--text)}.rivalry-table{min-width:610px}.rivalry-name{font-weight:700}.form-badges{font-size:10px;letter-spacing:.04em;color:var(--muted)}
     @media(max-width:720px){.record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-stats{gap:7px}.history-stat{padding:9px}.history-stat .value{font-size:19px}.history-entry{grid-template-columns:1fr auto;gap:7px}.history-entry .against{grid-column:1/-1;grid-row:2}.history-controls .field,.rivalry-toolbar .field{max-width:none;min-width:100%}}
     @media(max-width:420px){.record-grid{grid-template-columns:1fr 1fr}.record-card{padding:11px}.record-card .value{font-size:17px}.history-stats{grid-template-columns:1fr 1fr}.history-stats .history-stat:last-child{grid-column:1/-1}}
+
+    .live-clock{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px;color:var(--muted);font-size:10px}
+    .live-clock strong{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+    .goal-feed-item .goal-time{opacity:.72;font-variant-numeric:tabular-nums;margin-left:3px}
+    .tournament-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .tournament-list{display:flex;flex-direction:column;gap:13px}
+    .tournament-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:15px}
+    .tournament-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .tournament-title h4{margin:0;font-size:15px}
+    .tournament-meta{font-size:11px;color:var(--muted);margin-top:3px}
+    .tournament-status{font-size:10px;font-weight:750;letter-spacing:.05em;color:var(--green);border:1px solid #315c49;border-radius:20px;padding:3px 8px}
+    .tournament-fixtures{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+    .tournament-fixture{display:grid;grid-template-columns:75px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 10px;background:var(--surface2);border-radius:6px}
+    .tournament-round{font-size:10px;color:var(--muted);font-weight:750}
+    .tournament-matchup{font-size:12px;min-width:0;overflow-wrap:anywhere}
+    .tournament-score{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:5px}
+    .tournament-team-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px;align-items:end;margin:9px 0;padding:10px;background:var(--surface2);border-radius:7px}
+    .tournament-team-row .field{margin:0;min-width:0}
+    .tournament-team-row .field label{font-size:9px}
+    .tournament-standings{margin-top:12px}
+    .tournament-standings table{min-width:350px}
+    .tournament-winner{margin-top:12px;padding:10px 12px;border:1px solid #355843;background:#15241d;border-radius:7px;font-size:12px;color:#a6e2bf}
+    .undo-score{white-space:nowrap}
+    @media(max-width:520px){.tournament-fixture{grid-template-columns:56px minmax(0,1fr);}.tournament-fixture .fixture-action{grid-column:1/-1;justify-self:end}.tournament-team-row{grid-template-columns:1fr 1fr}.tournament-team-row button{grid-column:1/-1;justify-self:end}}
+
   </style>
 </head>
 <body>
@@ -63,6 +88,7 @@
     <nav class="tabs" aria-label="Navigation principale">
       <button class="tab active" data-view="rankings">Classement</button>
       <button class="tab" data-view="matches">Matchs</button>
+      <button class="tab" data-view="tournaments">Tournois</button>
       <button class="tab" data-view="predict">Pronostics</button>
       <button class="tab" data-view="players">Joueurs</button>
       <button class="tab" data-view="progression">Progression Elo</button>
@@ -85,6 +111,16 @@
     <section class="view" id="view-matches">
       <div class="section-head"><div><h3>Historique des matchs</h3><div class="muted tiny">Résultats enregistrés et variations Elo.</div></div><button class="btn primary small admin-only hidden" id="startMatchTop">Démarrer un match</button></div>
       <div class="card"><div class="match-list" id="allMatches"></div><div class="empty hidden" id="matchesEmpty">Aucun match enregistré.</div></div>
+    </section>
+
+    <section class="view" id="view-tournaments">
+      <div class="tournament-toolbar">
+        <div><h3 style="margin:0;font-size:15px">Tournois</h3><div class="muted tiny">Créez des compétitions en 1v1 ou 2v2 et lancez les matchs depuis le tableau.</div></div>
+        <button class="btn primary small admin-only hidden" id="createTournamentButton">Créer un tournoi</button>
+      </div>
+      <div class="tournament-list" id="tournamentList"></div>
+      <div class="empty hidden" id="tournamentsEmpty">Aucun tournoi pour le moment.</div>
+      <p class="players-note">Les matchs de tournoi sont aussi ajoutés à l’historique général et comptent dans les classements Elo. Un match nul en élimination directe doit être rejoué.</p>
     </section>
 
     <section class="view" id="view-predict">
@@ -196,7 +232,8 @@
       console.error('Firebase initialization failed:', error);
     }
 
-    let players = [], matches = [], liveMatch = null, user = null, userIsAdmin = false, stopAdminWatch = null;
+    let players = [], matches = [], tournaments = [], liveMatch = null, user = null, userIsAdmin = false, stopAdminWatch = null;
+    let liveClockHandle = null;
     let rankingMode = '1v1', predictMode = '1v1', progressionMode = '1v1', recordsMode = '1v1', rivalryMode = '1v1', rivalryKind = 'opponents';
     let goalStatsMode = '1v1';
     let progressionPlayerId = '', rivalryPlayerId = '';
@@ -208,6 +245,18 @@
     const isAdmin = () => Boolean(user && userIsAdmin);
     const expected = (a,b) => 1 / (1 + Math.pow(10, (b-a)/400));
     const fmtDate = value => new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+    const elapsedSeconds = (start,end=Date.now()) => {
+      const t=Date.parse(start||'');return Number.isFinite(t)?Math.max(0,Math.floor((end-t)/1000)):0;
+    };
+    const formatDuration = value => {
+      const total=Math.max(0,Math.floor(Number(value)||0)),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
+      return hours?`${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`:`${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    };
+    function updateLiveClock(){
+      if(!liveMatch)return;
+      const target=$('liveTimer');if(target)target.textContent=formatDuration(elapsedSeconds(liveMatch.started_at));
+    }
+
     const playerById = id => players.find(p => p.id === id);
     const names = ids => (ids || []).map(id => playerById(id)?.name || 'Joueur inconnu').join(' + ');
     const allUnique = arr => new Set(arr).size === arr.length;
@@ -238,6 +287,13 @@
         liveMatch=snapshot.exists()?{id:snapshot.id,...snapshot.data()}:null;
         updateReadyState('live');render();
       }, error => handleListenError(error));
+      onSnapshot(collection(db,'tournaments'), snapshot => {
+        tournaments=snapshot.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+        renderTournaments();
+      }, error => {
+        console.error('Tournament listener error:',error);
+        toast('Impossible de charger les tournois. Vérifiez les règles Firestore de la collection tournaments.');
+      });
     }
     function handleListenError(error){
       console.error('Firestore listener error:',error);
@@ -298,10 +354,11 @@
       $('statPlayers').textContent=players.length;
       $('statSingles').textContent=matches.filter(m=>m.mode==='1v1').length;
       $('statDoubles').textContent=matches.filter(m=>m.mode==='2v2').length;
-      renderAdmin();renderLive();renderRankings(stats);renderPlayers(stats);renderMatches(computed);updatePredictor(stats);
+      renderAdmin();renderLive();renderTournaments();renderRankings(stats);renderPlayers(stats);renderMatches(computed);updatePredictor(stats);
       renderProgression(stats,progressions);renderRecords(stats);renderRivalries();renderGoalStats();
       $('addPlayerButton').classList.toggle('hidden',!isAdmin());
       $('startMatchTop').classList.toggle('hidden',!isAdmin());
+      $('createTournamentButton').classList.toggle('hidden',!isAdmin());
     }
     function renderAdmin(){
       $('adminButton').textContent=isAdmin()?'Se déconnecter':(user?'Changer de compte Google':'Connexion admin');
@@ -335,7 +392,8 @@
         const player=playerById(event.scorer_id);
         if(!player)return '';
         const side=event.team==='B'?'red':'blue';
-        return `<span class="goal-feed-item ${side}">${escapeHtml(player.name)} · ${side==='blue'?'Bleu':'Rouge'}</span>`;
+        const elapsed=Number.isFinite(Number(event.elapsed_seconds))?formatDuration(event.elapsed_seconds):(event.scored_at&&match.started_at?formatDuration(elapsedSeconds(match.started_at,Date.parse(event.scored_at))):'');
+        return `<span class="goal-feed-item ${side}">${escapeHtml(player.name)} · ${side==='blue'?'Bleu':'Rouge'}${elapsed?` <span class="goal-time">${elapsed}</span>`:''}</span>`;
       }).filter(Boolean).join('');
       return `<div class="goal-feed"><strong>Buteurs</strong><div class="goal-feed-list">${items||'Aucun but attribué pour le moment.'}</div></div>`;
     }
@@ -378,15 +436,15 @@
       $('liveHeading').textContent='MATCH EN DIRECT';$('liveSub').textContent=(liveMatch.mode||'').toUpperCase()+' · PREMIER À '+liveMatch.goal_cap;
       const a=names(liveMatch.team_a||[]),b=names(liveMatch.team_b||[]),reached=Math.max(liveMatch.score_a,liveMatch.score_b)>=liveMatch.goal_cap;
       const odds=livePrediction(liveMatch),pa=Math.round(odds.probabilityA*100),pb=100-pa;
-      root.innerHTML=`<div class="live-game"><div class="live-side"><div class="side-tag blue">BLEU</div><div class="live-team">${escapeHtml(a)}</div></div><div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">PREMIER À ${liveMatch.goal_cap} POINTS</div></div><div class="live-side right"><div class="side-tag red">ROUGE</div><div class="live-team">${escapeHtml(b)}</div></div></div>
+      root.innerHTML=`<div class="live-game"><div class="live-side"><div class="side-tag blue">BLEU</div><div class="live-team">${escapeHtml(a)}</div></div><div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">PREMIER À ${liveMatch.goal_cap} POINTS</div><div class="live-clock"><strong id="liveTimer">${formatDuration(elapsedSeconds(liveMatch.started_at))}</strong><span>durée du match</span></div></div><div class="live-side right"><div class="side-tag red">ROUGE</div><div class="live-team">${escapeHtml(b)}</div></div></div>
       <div class="live-prediction"><div class="live-prediction-head">Pronostic en direct <span>Probabilité estimée selon l’Elo et le score actuel</span></div><div class="live-pred-grid"><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE BLEUE</div><div class="live-pred-value blue">${pa}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingA)}</div><div class="live-pred-bar"><span style="width:${pa}%"></span></div></div><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE ROUGE</div><div class="live-pred-value red">${pb}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingB)}</div><div class="live-pred-bar"><span style="width:${pb}%"></span></div></div></div><p class="live-pred-note">Estimation indicative, recalculée à chaque changement de score. Elle ne modélise pas séparément la possibilité d’un match nul.</p></div>
       ${renderLiveGoalFeed(liveMatch)}
       ${isAdmin()?`<div class="score-controls"><div class="control-team blue"><span class="control-name">BLEU · ${escapeHtml(a)}</span><div class="score-buttons"><button class="score-button blue" data-score="A" data-change="-1" aria-label="Retirer un point à l’équipe bleue">−</button><button class="score-button blue" data-score="A" data-change="1" aria-label="Ajouter un point à l’équipe bleue">+</button></div></div><div class="control-team red"><span class="control-name">ROUGE · ${escapeHtml(b)}</span><div class="score-buttons"><button class="score-button red" data-score="B" data-change="-1" aria-label="Retirer un point à l’équipe rouge">−</button><button class="score-button red" data-score="B" data-change="1" aria-label="Ajouter un point à l’équipe rouge">+</button></div></div></div>
-      <div class="live-admin"><div class="cap-edit"><div class="field"><label for="capInput">SCORE CIBLE</label><input id="capInput" type="number" min="1" max="99" value="${liveMatch.goal_cap}"></div><button class="btn small" id="saveCap">Modifier le score cible</button></div><div class="row"><button class="btn danger small" id="cancelLive">Annuler le match</button><button class="btn primary small" id="saveLive">Enregistrer le match</button></div></div>
+      <div class="live-admin"><div class="cap-edit"><div class="field"><label for="capInput">SCORE CIBLE</label><input id="capInput" type="number" min="1" max="99" value="${liveMatch.goal_cap}"></div><button class="btn small" id="saveCap">Modifier le score cible</button></div><div class="row"><button class="btn small undo-score" id="undoScore" ${Array.isArray(liveMatch.score_actions)&&liveMatch.score_actions.length?'':'disabled'}>↶ Annuler le dernier point</button><button class="btn danger small" id="cancelLive">Annuler le match</button><button class="btn primary small" id="saveLive">Enregistrer le match</button></div></div>
       ${reached?'<div class="target-note">Objectif atteint. Enregistrez le résultat ou augmentez le score cible pour continuer.</div>':''}`:''}`;
       if(isAdmin()){
         root.querySelectorAll('[data-score]').forEach(btn=>btn.addEventListener('click',()=>changeScore(btn.dataset.score,Number(btn.dataset.change))));
-        $('saveCap').onclick=saveCap;$('saveLive').onclick=saveLiveMatch;$('cancelLive').onclick=cancelLiveMatch;
+        $('saveCap').onclick=saveCap;$('saveLive').onclick=saveLiveMatch;$('cancelLive').onclick=cancelLiveMatch;$('undoScore').onclick=undoLastScoreAction;
         root.querySelectorAll('[data-score="A"][data-change="1"],[data-score="B"][data-change="1"]').forEach(btn=>btn.disabled=reached);
       }
     }
@@ -411,10 +469,15 @@
       const draw=m.score_a===m.score_b,win=draw?'NUL':m.score_a>m.score_b?'BLEU':'ROUGE';
       const d=Math.round(m.delta||0),da=d>=0?`+${d}`:`${d}`,db=-d>=0?`+${-d}`:`${-d}`;
       const actions=isAdmin()?`<div class="match-actions"><button class="btn small" data-edit-match="${escapeHtml(m.id)}">Modifier</button><button class="btn danger small" data-delete-match="${escapeHtml(m.id)}">Supprimer</button></div>`:'';
-      const scorerCounts=new Map();(Array.isArray(m.goal_events)?m.goal_events:[]).forEach(event=>{if(event.scorer_id)scorerCounts.set(event.scorer_id,(scorerCounts.get(event.scorer_id)||0)+1);});
-      const scorerSummary=[...scorerCounts.entries()].map(([id,count])=>`${escapeHtml(playerById(id)?.name||'Joueur inconnu')} × ${count}`).join(' · ');
+      const goalEvents=Array.isArray(m.goal_events)?m.goal_events:[];
+      const scorerSummary=goalEvents.map(event=>{
+        const player=playerById(event.scorer_id);if(!player)return '';
+        const elapsed=Number.isFinite(Number(event.elapsed_seconds))?formatDuration(event.elapsed_seconds):'';
+        return `${escapeHtml(player.name)}${elapsed?` (${elapsed})`:''}`;
+      }).filter(Boolean).join(' · ');
       const scorerLine=scorerSummary?`<div class="goal-summary">Buts : ${scorerSummary}</div>`:'';
-      return `<div class="match-row"><div class="match-top"><span class="match-mode">${escapeHtml(m.mode)} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} </span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div>${scorerLine}${actions}</div>`;
+      const durationLine=Number.isFinite(Number(m.duration_seconds))?`<span>Durée : ${formatDuration(m.duration_seconds)}</span>`:'';
+      return `<div class="match-row"><div class="match-top"><span class="match-mode">${escapeHtml(m.mode)} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} ${durationLine}</span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div>${scorerLine}${actions}</div>`;
     }
     function bindMatchAdminActions(root){
       if(!isAdmin())return;
@@ -626,12 +689,26 @@
       };
       $('newPlayerName').focus();
     }
-    function startMatchModal(){
+    function startMatchModal(tournamentContext=null){
       if(!canUse())return;if(liveMatch)return toast('Un match est déjà en cours.');if(players.length<2)return toast('Ajoutez au moins deux joueurs pour commencer.');
       openModal(`<h3>Démarrer un match</h3><div class="sub">Choisissez les équipes et le score à atteindre. Vous pourrez modifier le score cible pendant le match.</div><div class="field"><label for="startMode">TYPE DE MATCH</label><select id="startMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="two-col"><div class="team-box"><h4 style="color:#73a4ff">ÉQUIPE BLEUE</h4><div class="field"><label>JOUEUR 1</label><select id="startA1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startA2Wrap"><label>JOUEUR 2</label><select id="startA2">${playerOptionsHtml()}</select></div></div><div class="team-box"><h4 style="color:#ff888e">ÉQUIPE ROUGE</h4><div class="field"><label>JOUEUR 1</label><select id="startB1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startB2Wrap"><label>JOUEUR 2</label><select id="startB2">${playerOptionsHtml()}</select></div></div></div><div class="field" style="margin-top:13px;max-width:170px"><label for="startCap">SCORE À ATTEINDRE</label><input id="startCap" type="number" min="1" max="99" value="5"></div><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmStart">Démarrer le match</button></div>`);
       $('cancelModal').onclick=closeModal;
       const update=()=>{const dbl=$('startMode').value==='2v2';$('startA2Wrap').classList.toggle('hidden',!dbl);$('startB2Wrap').classList.toggle('hidden',!dbl);};
       $('startMode').onchange=update;
+      if(tournamentContext){
+        const tournament=tournaments.find(item=>item.id===tournamentContext.tournamentId);
+        const fixture=tournament?.fixtures?.find(item=>item.id===tournamentContext.fixtureId);
+        if(!tournament||!fixture)return toast('Match de tournoi introuvable.');
+        $('startMode').value=tournament.mode;update();
+        if(tournament.mode==='1v1'){
+          $('startA1').value=fixture.team_a[0]||'';$('startB1').value=fixture.team_b[0]||'';
+        }else{
+          $('startA1').value=fixture.team_a[0]||'';$('startA2').value=fixture.team_a[1]||'';
+          $('startB1').value=fixture.team_b[0]||'';$('startB2').value=fixture.team_b[1]||'';
+        }
+        ['startMode','startA1','startA2','startB1','startB2'].forEach(id=>{if($(id))$(id).disabled=true;});
+        $('startCap').value=5;
+      }
       $('confirmStart').onclick=async()=>{
         const mode=$('startMode').value,teamA=[$('startA1').value],teamB=[$('startB1').value];
         if(mode==='2v2'){teamA.push($('startA2').value);teamB.push($('startB2').value);}
@@ -642,16 +719,26 @@
         await write(async()=>runTransaction(db,async tx=>{
           const ref=liveRef(),snap=await tx.get(ref);
           if(snap.exists())throw new Error('Un match est déjà en cours.');
-          tx.set(ref,{mode,team_a:teamA,team_b:teamB,score_a:0,score_b:0,goal_cap:cap,goal_events:[],started_at:new Date().toISOString(),updated_at:new Date().toISOString()});
+          let tournamentRef=null,tournamentSnap=null;
+          if(tournamentContext){
+            tournamentRef=doc(db,'tournaments',tournamentContext.tournamentId);
+            tournamentSnap=await tx.get(tournamentRef);
+            if(!tournamentSnap.exists())throw new Error('Ce tournoi n’existe plus.');
+          }
+          const startedAt=new Date().toISOString();
+          const liveData={mode,team_a:teamA,team_b:teamB,score_a:0,score_b:0,goal_cap:cap,goal_events:[],score_actions:[],started_at:startedAt,updated_at:startedAt};
+          if(tournamentContext){liveData.tournament_id=tournamentContext.tournamentId;liveData.tournament_fixture_id=tournamentContext.fixtureId;}
+          tx.set(ref,liveData);
+          if(tournamentSnap&&tournamentSnap.data().status==='upcoming')tx.update(tournamentRef,{status:'active',updated_at:startedAt});
         }));
         closeModal();
       };
     }
     async function write(action){
-      if(!canUse()||writing)return;
+      if(!canUse()||writing)return false;
       writing=true;
-      try{await action();}
-      catch(err){console.error(err);if(err?.code==='permission-denied')toast('Autorisation refusée. Vérifiez que votre compte est administrateur et que les règles Firestore sont publiées.');else toast(err.message||'Impossible d’enregistrer cette modification.');}
+      try{await action();return true;}
+      catch(err){console.error(err);if(err?.code==='permission-denied')toast('Autorisation refusée. Vérifiez que votre compte est administrateur et que les règles Firestore sont publiées.');else toast(err.message||'Impossible d’enregistrer cette modification.');return false;}
       finally{writing=false;}
     }
     async function changeScore(side,change){
@@ -682,20 +769,44 @@
       await write(async()=>runTransaction(db,async tx=>{
         const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
         const current=snap.data(),key=side==='A'?'score_a':'score_b',next=Number(current[key])+change;
-        // Les scores en direct peuvent être négatifs : aucun plancher à zéro.
         if(change>0&&Math.max(Number(current.score_a)||0,Number(current.score_b)||0)>=Number(current.goal_cap||1))throw new Error('Augmentez le score cible avant d’ajouter un point.');
+        const now=new Date(),nowIso=now.toISOString(),elapsed=elapsedSeconds(current.started_at,now.getTime());
         const goalEvents=Array.isArray(current.goal_events)?[...current.goal_events]:[];
+        const scoreActions=Array.isArray(current.score_actions)?[...current.score_actions]:[];
+        const action={id:`${now.getTime()}-${Math.random().toString(36).slice(2,8)}`,side,change,scorer_id:scorerId||null,at:nowIso,elapsed_seconds:elapsed,removed_goal_event:null,goal_event_id:null};
         if(change>0){
           const teamIds=side==='A'?(current.team_a||[]):(current.team_b||[]);
           if(!scorerId||!teamIds.includes(scorerId))throw new Error('Le buteur choisi ne fait pas partie de cette équipe.');
-          goalEvents.push({team:side,scorer_id:scorerId,scored_at:new Date().toISOString()});
+          const event={id:`goal-${action.id}`,team:side,scorer_id:scorerId,scored_at:nowIso,elapsed_seconds:elapsed};
+          goalEvents.push(event);action.goal_event_id=event.id;
         }else{
           for(let index=goalEvents.length-1;index>=0;index--){
-            if(goalEvents[index]?.team===side){goalEvents.splice(index,1);break;}
+            if(goalEvents[index]?.team===side){action.removed_goal_event=goalEvents[index];goalEvents.splice(index,1);break;}
           }
         }
-        tx.update(ref,{[key]:next,goal_events:goalEvents,updated_at:new Date().toISOString()});
+        scoreActions.push(action);
+        tx.update(ref,{[key]:next,goal_events:goalEvents,score_actions:scoreActions,updated_at:nowIso});
       }));
+    }
+    async function undoLastScoreAction(){
+      if(!canUse()||!liveMatch)return;
+      const success=await write(async()=>runTransaction(db,async tx=>{
+        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
+        const current=snap.data(),actions=Array.isArray(current.score_actions)?[...current.score_actions]:[];
+        if(!actions.length)throw new Error('Aucun point à annuler.');
+        const action=actions.pop(),key=action.side==='A'?'score_a':'score_b';
+        const goalEvents=Array.isArray(current.goal_events)?[...current.goal_events]:[];
+        if(action.change>0&&action.goal_event_id){
+          const index=goalEvents.findIndex(event=>event.id===action.goal_event_id);
+          if(index>=0)goalEvents.splice(index,1);
+        }else if(action.change<0&&action.removed_goal_event){
+          goalEvents.push(action.removed_goal_event);
+          goalEvents.sort((a,b)=>new Date(a.scored_at||0)-new Date(b.scored_at||0));
+        }
+        const restored=Number(current[key])-Number(action.change||0);
+        tx.update(ref,{[key]:restored,goal_events:goalEvents,score_actions:actions,updated_at:new Date().toISOString()});
+      }));
+      if(success)toast('Dernière modification du score annulée.');
     }
     async function saveCap(){
       if(!canUse()||!liveMatch)return;
@@ -705,6 +816,47 @@
         tx.update(ref,{goal_cap:cap,updated_at:new Date().toISOString()});
       }));
     }
+    function updateTournamentAfterResult(tournament,fixtureId,result){
+      const fixtures=(tournament.fixtures||[]).map(item=>({...item,team_a:[...(item.team_a||[])],team_b:[...(item.team_b||[])]}));
+      const fixture=fixtures.find(item=>item.id===fixtureId);if(!fixture)throw new Error('La rencontre de tournoi associée est introuvable.');
+      fixture.score_a=result.score_a;fixture.score_b=result.score_b;fixture.match_id=result.match_id;fixture.played_at=result.played_at;
+      if(tournament.format==='knockout'){
+        if(result.score_a===result.score_b){fixture.status='pending';fixture.winner_team=null;fixture.draw_replay=true;}
+        else{
+          const winner=result.score_a>result.score_b?[...fixture.team_a]:[...fixture.team_b];
+          fixture.status='completed';fixture.winner_team=winner;fixture.draw_replay=false;
+          const laterRound=fixtures.filter(item=>item.round===fixture.round+1);
+          if(laterRound.length){
+            const next=fixtures.find(item=>item.round===fixture.round+1&&item.match_no===Math.floor(fixture.match_no/2));
+            if(next){
+              const side=fixture.match_no%2===0?'team_a':'team_b';next[side]=winner;
+              next.status=next.team_a.length&&next.team_b.length?'pending':'locked';
+            }
+          }
+        }
+        const finalRound=Math.max(...fixtures.map(item=>Number(item.round)||1));
+        const finalFixture=fixtures.find(item=>item.round===finalRound&&item.match_no===0);
+        const status=finalFixture?.status==='completed'?'completed':'active';
+        return {...tournament,fixtures,status,champion:status==='completed'?finalFixture.winner_team:null,updated_at:result.played_at};
+      }
+      fixture.status='completed';fixture.draw_replay=false;
+      const allDone=fixtures.every(item=>item.status==='completed');
+      let champion=null;
+      if(allDone){
+        const table=new Map((tournament.entries||[]).map((entry,index)=>[String(index),{entry,points:0,diff:0,goals:0,played:0}]));
+        fixtures.forEach(item=>{
+          const a=(tournament.entries||[]).findIndex(entry=>JSON.stringify(entry.players)===JSON.stringify(item.team_a));
+          const b=(tournament.entries||[]).findIndex(entry=>JSON.stringify(entry.players)===JSON.stringify(item.team_b));
+          if(a<0||b<0)return;
+          const sa=Number(item.score_a),sb=Number(item.score_b),ta=table.get(String(a)),tb=table.get(String(b));
+          ta.played++;tb.played++;ta.goals+=sa;tb.goals+=sb;ta.diff+=sa-sb;tb.diff+=sb-sa;
+          if(sa>sb)ta.points+=3;else if(sb>sa)tb.points+=3;else{ta.points++;tb.points++;}
+        });
+        const ranking=[...table.values()].sort((a,b)=>b.points-a.points||b.diff-a.diff||b.goals-a.goals);
+        if(ranking.length&&(!ranking[1]||ranking[0].points!==ranking[1].points||ranking[0].diff!==ranking[1].diff))champion=ranking[0].entry.players;
+      }
+      return {...tournament,fixtures,status:allDone?'completed':'active',champion,updated_at:result.played_at};
+    }
     async function saveLiveMatch(){
       if(!canUse()||!liveMatch)return;
       const scoreA=liveMatch.score_a,scoreB=liveMatch.score_b;
@@ -712,8 +864,19 @@
       if(!confirm(`Enregistrer le score ${scoreA}–${scoreB} (${result}) ? Le classement Elo ${liveMatch.mode} sera mis à jour.`))return;
       await write(async()=>runTransaction(db,async tx=>{
         const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Ce match a déjà été enregistré ou annulé.');
-        const current=snap.data(),matchRef=doc(collection(db,'matches'));
-        tx.set(matchRef,{mode:current.mode,team_a:current.team_a,team_b:current.team_b,score_a:current.score_a,score_b:current.score_b,goal_events:Array.isArray(current.goal_events)?current.goal_events:[],played_at:new Date().toISOString()});
+        const current=snap.data(),now=new Date(),endedAt=now.toISOString(),duration=elapsedSeconds(current.started_at,now.getTime()),matchRef=doc(collection(db,'matches'));
+        let tournamentSnap=null,tournamentRef=null;
+        if(current.tournament_id&&current.tournament_fixture_id){
+          tournamentRef=doc(db,'tournaments',current.tournament_id);
+          tournamentSnap=await tx.get(tournamentRef);
+        }
+        const matchData={mode:current.mode,team_a:current.team_a,team_b:current.team_b,score_a:current.score_a,score_b:current.score_b,goal_events:Array.isArray(current.goal_events)?current.goal_events:[],score_actions:Array.isArray(current.score_actions)?current.score_actions:[],started_at:current.started_at||null,ended_at:endedAt,duration_seconds:duration,played_at:endedAt};
+        if(current.tournament_id){matchData.tournament_id=current.tournament_id;matchData.tournament_fixture_id=current.tournament_fixture_id||null;}
+        tx.set(matchRef,matchData);
+        if(tournamentSnap?.exists()){
+          const updated=updateTournamentAfterResult(tournamentSnap.data(),current.tournament_fixture_id,{score_a:current.score_a,score_b:current.score_b,match_id:matchRef.id,played_at:endedAt});
+          tx.set(tournamentRef,updated);
+        }
         tx.delete(ref);
       }));
     }
@@ -723,7 +886,105 @@
       await write(async()=>deleteDoc(liveRef()));
     }
 
-    async function adminLogin(){
+    function tournamentEntryName(entry){return names(entry?.players||[]);}
+    function tournamentStatus(status){return status==='completed'?'TERMINÉ':status==='active'?'EN COURS':'À VENIR';}
+    function tournamentStandings(tournament){
+      const rows=(tournament.entries||[]).map(entry=>({entry,played:0,wins:0,draws:0,losses:0,points:0,gf:0,ga:0}));
+      (tournament.fixtures||[]).filter(f=>f.status==='completed').forEach(f=>{
+        const a=rows.find(row=>JSON.stringify(row.entry.players)===JSON.stringify(f.team_a));
+        const b=rows.find(row=>JSON.stringify(row.entry.players)===JSON.stringify(f.team_b));if(!a||!b)return;
+        const sa=Number(f.score_a)||0,sb=Number(f.score_b)||0;a.played++;b.played++;a.gf+=sa;a.ga+=sb;b.gf+=sb;b.ga+=sa;
+        if(sa>sb){a.wins++;a.points+=3;b.losses++;}else if(sb>sa){b.wins++;b.points+=3;a.losses++;}else{a.draws++;b.draws++;a.points++;b.points++;}
+      });
+      return rows.sort((a,b)=>b.points-a.points||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+    }
+    function renderTournaments(){
+      const root=$('tournamentList');if(!root)return;
+      root.innerHTML=tournaments.map(t=>{
+        const fixtureRows=(t.fixtures||[]).map(f=>{
+          const teamA=f.team_a?.length?tournamentEntryName({players:f.team_a}):'À déterminer';
+          const teamB=f.team_b?.length?tournamentEntryName({players:f.team_b}):'À déterminer';
+          const roundLabel=t.format==='knockout'?`Tour ${f.round}`:`Match ${f.match_no+1}`;
+          const score=f.score_a!==null&&f.score_a!==undefined?`<span class="tournament-score">${f.score_a} : ${f.score_b}</span>`:'';
+          const replay=f.draw_replay?'<div class="tiny negative">Égalité — match à rejouer</div>':'';
+          const startButton=isAdmin()&&f.status==='pending'&&!liveMatch?`<button class="btn small primary fixture-action" data-start-fixture="${escapeHtml(t.id)}" data-fixture-id="${escapeHtml(f.id)}">${f.draw_replay?'Rejouer':'Démarrer'}</button>`:'';
+          const locked=f.status==='locked'?'<span class="muted tiny fixture-action">En attente</span>':'';
+          return `<div class="tournament-fixture"><span class="tournament-round">${roundLabel}</span><div class="tournament-matchup">${escapeHtml(teamA)} <span class="muted">vs</span> ${escapeHtml(teamB)} ${score}${replay}</div>${startButton||locked}</div>`;
+        }).join('');
+        let standings='';
+        if(t.format==='round_robin'){
+          const rows=tournamentStandings(t);
+          standings=`<div class="tournament-standings"><div class="section-head"><h4 style="margin:0;font-size:12px">Classement du tournoi</h4></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Équipe / joueur</th><th>J</th><th>V–N–D</th><th>Pts</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(tournamentEntryName(r.entry))}</td><td>${r.played}</td><td>${r.wins}–${r.draws}–${r.losses}</td><td class="rating">${r.points}</td></tr>`).join('')}</tbody></table></div></div>`;
+        }
+        const champion=t.champion?.length?`<div class="tournament-winner">🏆 Vainqueur : <strong>${escapeHtml(names(t.champion))}</strong></div>`:'';
+        const actions=isAdmin()?`<div class="row-actions" style="margin-top:12px"><button class="btn danger small" data-delete-tournament="${escapeHtml(t.id)}">Supprimer le tournoi</button></div>`:'';
+        return `<article class="tournament-card"><div class="tournament-title"><div><h4>${escapeHtml(t.name||'Tournoi sans nom')}</h4><div class="tournament-meta">${t.mode} · ${t.format==='knockout'?'Élimination directe':'Tous contre tous'} · ${(t.entries||[]).length} participant(s)</div></div><span class="tournament-status">${tournamentStatus(t.status)}</span></div><div class="tournament-fixtures">${fixtureRows||'<div class="empty">Aucune rencontre.</div>'}</div>${standings}${champion}${actions}</article>`;
+      }).join('');
+      $('tournamentsEmpty').classList.toggle('hidden',tournaments.length>0);
+      root.querySelectorAll('[data-start-fixture]').forEach(button=>button.onclick=()=>startTournamentFixture(button.dataset.startFixture,button.dataset.fixtureId));
+      root.querySelectorAll('[data-delete-tournament]').forEach(button=>button.onclick=()=>deleteTournament(button.dataset.deleteTournament));
+    }
+    function addTournamentTeamRow(container){
+      const row=document.createElement('div');row.className='tournament-team-row';
+      row.innerHTML=`<div class="field"><label>JOUEUR 1</label><select class="tourTeamP1">${playerOptionsHtml()}</select></div><div class="field"><label>JOUEUR 2</label><select class="tourTeamP2">${playerOptionsHtml()}</select></div><button class="btn danger small remove-tour-team" type="button">Retirer</button>`;
+      row.querySelector('.remove-tour-team').onclick=()=>row.remove();container.appendChild(row);
+    }
+    function createTournamentFixtures(entries,format){
+      const fixtures=[];
+      if(format==='round_robin'){
+        let matchNo=0;
+        for(let i=0;i<entries.length;i++)for(let j=i+1;j<entries.length;j++)fixtures.push({id:`rr-${matchNo}`,round:1,match_no:matchNo++,team_a:[...entries[i].players],team_b:[...entries[j].players],status:'pending',score_a:null,score_b:null,match_id:null});
+        return fixtures;
+      }
+      const count=entries.length,rounds=Math.log2(count);
+      for(let round=1;round<=rounds;round++){
+        const games=count/Math.pow(2,round);
+        for(let matchNo=0;matchNo<games;matchNo++){
+          const firstRound=round===1;
+          fixtures.push({id:`ko-${round}-${matchNo}`,round,match_no:matchNo,team_a:firstRound?[...entries[matchNo*2].players]:[],team_b:firstRound?[...entries[matchNo*2+1].players]:[],status:firstRound?'pending':'locked',score_a:null,score_b:null,match_id:null});
+        }
+      }
+      return fixtures;
+    }
+    function createTournamentModal(){
+      if(!canUse())return;if(players.length<2)return toast('Ajoutez au moins deux joueurs avant de créer un tournoi.');
+      openModal(`<h3>Créer un tournoi</h3><div class="sub">Choisissez le format, les participants et le type de compétition.</div><div class="field"><label for="tournamentName">NOM DU TOURNOI</label><input id="tournamentName" maxlength="50" placeholder="Ex. Coupe Fooballs"></div><div class="two-col"><div class="field"><label for="tournamentMode">FORMAT</label><select id="tournamentMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="field"><label for="tournamentFormat">COMPÉTITION</label><select id="tournamentFormat"><option value="knockout">Élimination directe</option><option value="round_robin">Tous contre tous</option></select></div></div><div id="tournamentSingles"><div class="field"><label>CHOISIR LES JOUEURS</label></div><div class="scorer-options">${players.map(p=>`<label class="btn scorer-option" style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="tournament-player" value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</label>`).join('')}</div></div><div id="tournamentDoubles" class="hidden"><div class="section-head"><h4 style="margin:0">Équipes de 2 joueurs</h4><button type="button" class="btn small" id="addTournamentTeam">Ajouter une équipe</button></div><div id="tournamentTeams"></div></div><p class="hint" id="tournamentFormatHint">L’élimination directe nécessite 2, 4, 8 ou 16 joueurs.</p><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmTournament">Créer le tournoi</button></div>`);
+      const teamsContainer=$('tournamentTeams');addTournamentTeamRow(teamsContainer);addTournamentTeamRow(teamsContainer);
+      const updateMode=()=>{
+        const doubles=$('tournamentMode').value==='2v2';$('tournamentSingles').classList.toggle('hidden',doubles);$('tournamentDoubles').classList.toggle('hidden',!doubles);
+        $('tournamentFormatHint').textContent=$('tournamentFormat').value==='knockout'?'L’élimination directe nécessite 2, 4, 8 ou 16 participants.':'Le tournoi tous contre tous organise une rencontre entre chaque paire de participants.';
+      };
+      $('tournamentMode').onchange=updateMode;$('tournamentFormat').onchange=updateMode;$('addTournamentTeam').onclick=()=>addTournamentTeamRow(teamsContainer);updateMode();$('cancelModal').onclick=closeModal;
+      $('confirmTournament').onclick=async()=>{
+        const name=$('tournamentName').value.trim()||`Tournoi ${new Date().toLocaleDateString('fr-FR')}`;
+        const mode=$('tournamentMode').value,format=$('tournamentFormat').value;let entries=[];
+        if(mode==='1v1'){
+          entries=[...document.querySelectorAll('.tournament-player:checked')].map(input=>({players:[input.value]}));
+        }else{
+          entries=[...teamsContainer.querySelectorAll('.tournament-team-row')].map(row=>({players:[row.querySelector('.tourTeamP1').value,row.querySelector('.tourTeamP2').value]})).filter(entry=>entry.players.every(Boolean));
+        }
+        if(entries.length<2)return toast('Sélectionnez au moins deux participants.');
+        const flattened=entries.flatMap(entry=>entry.players);
+        if(flattened.some(id=>!id)||!allUnique(flattened))return toast('Chaque joueur doit apparaître une seule fois dans le tournoi.');
+        if(format==='knockout'&&(![2,4,8,16].includes(entries.length)))return toast('L’élimination directe nécessite 2, 4, 8 ou 16 participants.');
+        if(entries.length>16)return toast('Limite de 16 participants par tournoi.');
+        const createdAt=new Date().toISOString();
+        const tournament={name,mode,format,entries,fixtures:createTournamentFixtures(entries,format),status:'upcoming',champion:null,created_at:createdAt,updated_at:createdAt};
+        const saved=await write(()=>addDoc(collection(db,'tournaments'),tournament));if(saved){closeModal();toast('Tournoi créé.');}
+      };
+    }
+    function startTournamentFixture(tournamentId,fixtureId){
+      if(!canUse())return;if(liveMatch)return toast('Terminez le match en cours avant d’en démarrer un autre.');
+      const tournament=tournaments.find(item=>item.id===tournamentId),fixture=tournament?.fixtures?.find(item=>item.id===fixtureId);
+      if(!tournament||!fixture||fixture.status!=='pending')return toast('Cette rencontre n’est pas disponible.');
+      startMatchModal({tournamentId,fixtureId});
+    }
+    async function deleteTournament(tournamentId){
+      if(!canUse())return;const tournament=tournaments.find(item=>item.id===tournamentId);if(!tournament)return;
+      if(!confirm(`Supprimer le tournoi « ${tournament.name} » ? Les matchs déjà joués resteront dans l’historique et continueront de compter dans les Elo.`))return;
+      await write(()=>deleteDoc(doc(db,'tournaments',tournamentId)));
+    }
+        async function adminLogin(){
       if(!hasConfig){toast('Ajoutez d’abord les paramètres de votre application Web Firebase dans le bloc de configuration en haut de index.html.');return;}
       if(user){
         try{await signOut(auth);user=null;userIsAdmin=false;render();toast('Vous êtes déconnecté.');}
@@ -789,7 +1050,8 @@
     $('rivalryPlayerSelect').addEventListener('change',()=>{rivalryPlayerId=$('rivalryPlayerSelect').value;renderRivalries();});
     $('predictMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{predictMode=btn.dataset.mode;updatePredictor();}));
     ['pA1','pA2','pB1','pB2'].forEach(id=>$(id).addEventListener('change',()=>updatePredictor()));
-    $('adminButton').onclick=adminLogin;$('addPlayerButton').onclick=addPlayerModal;$('startMatchTop').onclick=startMatchModal;$('startLiveButton').onclick=startMatchModal;
+    $('adminButton').onclick=adminLogin;$('addPlayerButton').onclick=addPlayerModal;$('startMatchTop').onclick=startMatchModal;$('startLiveButton').onclick=startMatchModal;$('createTournamentButton').onclick=createTournamentModal;
+    if(liveClockHandle)clearInterval(liveClockHandle);liveClockHandle=setInterval(updateLiveClock,1000);
     $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
     init();
