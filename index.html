@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101214">
   <meta name="description" content="Ligue Fooballs — classements 1v1 et 2v2, suivi des matchs et pronostics en direct.">
   <title>Fooballs — Ligue</title>
-  <meta name="fooballs-version" content="chronometre-undo-tournois-v1">
+  <meta name="fooballs-version" content="chronometre-undo-tournois-v2-fix">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <!-- Firebase browser configuration. Replace these six values with the config
        shown in Firebase Console > Project settings > Your apps > Web app.
@@ -690,6 +690,9 @@
       $('newPlayerName').focus();
     }
     function startMatchModal(tournamentContext=null){
+      // A click handler receives a MouseEvent. Only accept an actual tournament
+      // fixture context; ordinary start buttons must start a regular match.
+      if(!tournamentContext || typeof tournamentContext.tournamentId!=='string' || typeof tournamentContext.fixtureId!=='string') tournamentContext=null;
       if(!canUse())return;if(liveMatch)return toast('Un match est déjà en cours.');if(players.length<2)return toast('Ajoutez au moins deux joueurs pour commencer.');
       openModal(`<h3>Démarrer un match</h3><div class="sub">Choisissez les équipes et le score à atteindre. Vous pourrez modifier le score cible pendant le match.</div><div class="field"><label for="startMode">TYPE DE MATCH</label><select id="startMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="two-col"><div class="team-box"><h4 style="color:#73a4ff">ÉQUIPE BLEUE</h4><div class="field"><label>JOUEUR 1</label><select id="startA1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startA2Wrap"><label>JOUEUR 2</label><select id="startA2">${playerOptionsHtml()}</select></div></div><div class="team-box"><h4 style="color:#ff888e">ÉQUIPE ROUGE</h4><div class="field"><label>JOUEUR 1</label><select id="startB1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startB2Wrap"><label>JOUEUR 2</label><select id="startB2">${playerOptionsHtml()}</select></div></div></div><div class="field" style="margin-top:13px;max-width:170px"><label for="startCap">SCORE À ATTEINDRE</label><input id="startCap" type="number" min="1" max="99" value="5"></div><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmStart">Démarrer le match</button></div>`);
       $('cancelModal').onclick=closeModal;
@@ -1050,7 +1053,7 @@
     $('rivalryPlayerSelect').addEventListener('change',()=>{rivalryPlayerId=$('rivalryPlayerSelect').value;renderRivalries();});
     $('predictMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{predictMode=btn.dataset.mode;updatePredictor();}));
     ['pA1','pA2','pB1','pB2'].forEach(id=>$(id).addEventListener('change',()=>updatePredictor()));
-    $('adminButton').onclick=adminLogin;$('addPlayerButton').onclick=addPlayerModal;$('startMatchTop').onclick=startMatchModal;$('startLiveButton').onclick=startMatchModal;$('createTournamentButton').onclick=createTournamentModal;
+    $('adminButton').onclick=adminLogin;$('addPlayerButton').onclick=addPlayerModal;$('startMatchTop').onclick=()=>startMatchModal();$('startLiveButton').onclick=()=>startMatchModal();$('createTournamentButton').onclick=createTournamentModal;
     if(liveClockHandle)clearInterval(liveClockHandle);liveClockHandle=setInterval(updateLiveClock,1000);
     $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
