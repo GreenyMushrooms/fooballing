@@ -255,7 +255,27 @@
       .live-card *, .live-card *::before, .live-card *::after { scroll-behavior: auto !important; transition: none !important; }
     }
 
-  </style>
+  
+    #view-balance input[type=range]{accent-color:#80aaff;padding:0}
+    .balance-result{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:13px;margin:10px 0}
+    .balance-teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .balance-team{background:var(--surface2);padding:10px;border-radius:7px}
+    .balance-team.blue{border-left:3px solid var(--blue)}.balance-team.red{border-left:3px solid var(--red)}
+    .balance-gap{font-size:11px;color:var(--muted);margin-top:8px}
+    .radar-fact{padding:12px 2px;border-bottom:1px solid var(--line)}.radar-fact:last-child{border-bottom:0}.radar-fact strong{display:block;font-size:13px}.radar-fact span{font-size:11px;color:var(--muted)}
+    .recap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .recap-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:13px;min-width:0}
+    .recap-card .recap-label{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+    .recap-card .recap-value{font-size:23px;font-weight:800;letter-spacing:-.04em;margin:4px 0;overflow-wrap:anywhere}
+    .recap-card .recap-detail{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+    .balance-select-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .balance-weight{margin:8px 0 16px}.balance-weight label{font-size:12px;font-weight:650}
+    #view-balance input[type=range]{accent-color:#80aaff;padding:0}
+    #generateBalance{width:100%}
+    @media(max-width:620px){.recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.balance-select-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:360px){.recap-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.balance-teams{gap:6px}.balance-team{padding:8px;font-size:12px}}
+    </style>
 </head>
 <body>
   <main class="shell">
@@ -294,6 +314,8 @@
       <button class="tab" data-view="progression">Progression Elo</button>
       <button class="tab" data-view="records">Records</button>
       <button class="tab" data-view="rivalries">Rivalités</button>
+      <button class="tab" data-view="radar">Les news</button>
+      <button class="tab" data-view="balance">Équipes équilibrées</button>
     </nav>
 
     <section class="view active" id="view-rankings">
@@ -397,6 +419,36 @@
         <div class="empty hidden" id="rivalryEmpty">Pas encore de confrontation à afficher.</div>
       </div>
       <p class="players-note" id="rivalryNote">En 2v2, chaque adversaire est comptabilisé dans le bilan du joueur sélectionné.</p>
+    </section>
+
+    <section class="view" id="view-radar">
+      <div class="section-head"><div><h3>Le récap de la semaine</h3><div class="muted tiny" id="weeklyPeriod">Depuis le début de la semaine</div></div></div>
+      <div class="recap-grid" id="weeklyRecap">
+        <div class="empty">Les statistiques de la semaine apparaîtront ici.</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="section-head"><div><h3>Les petits faits en plus</h3><div class="muted tiny">Quelques stats et records tirés de l’historique.</div></div><button class="btn small ghost" id="refreshRadar">Autres faits</button></div>
+        <div id="radarFeed"><div class="empty">Les faits apparaîtront ici.</div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-balance">
+      <div class="section-head"><div><h3>Équipes équilibrées</h3><div class="muted tiny">Choisissez quatre joueurs : les trois compositions possibles seront comparées.</div></div></div>
+      <div class="card">
+        <div class="balance-select-grid">
+          <div class="field"><label for="balanceP1">JOUEUR 1</label><select id="balanceP1"><option value="">Choisir…</option></select></div>
+          <div class="field"><label for="balanceP2">JOUEUR 2</label><select id="balanceP2"><option value="">Choisir…</option></select></div>
+          <div class="field"><label for="balanceP3">JOUEUR 3</label><select id="balanceP3"><option value="">Choisir…</option></select></div>
+          <div class="field"><label for="balanceP4">JOUEUR 4</label><select id="balanceP4"><option value="">Choisir…</option></select></div>
+        </div>
+        <div class="balance-weight">
+          <div class="row" style="justify-content:space-between"><label for="balanceWeight">Importance de l’Elo 1v1</label><strong id="balanceWeightLabel">50 %</strong></div>
+          <input id="balanceWeight" type="range" min="0" max="100" step="5" value="50" style="width:100%">
+          <div class="muted tiny">Le reste du poids est attribué à l’Elo 2v2. À 50 %, les deux formats comptent autant.</div>
+        </div>
+        <button class="btn primary" id="generateBalance">Trouver les équipes les plus équilibrées</button>
+      </div>
+      <div id="balanceResults"><div class="empty">Sélectionnez quatre joueurs pour comparer les compositions.</div></div>
     </section>
 
     <footer class="footer"><span>FOOBALLS · CLASSEMENTS ELO</span><span id="footerText">Ligue partagée · Mises à jour en direct</span></footer>
@@ -586,7 +638,7 @@
       $('statSingles').textContent=matches.filter(m=>m.mode==='1v1').length;
       $('statDoubles').textContent=matches.filter(m=>m.mode==='2v2').length;
       renderAdmin();renderLive();renderTournaments();renderRankings(stats);renderPlayers(stats);renderMatches(computed);updatePredictor(stats);
-      renderProgression(stats,progressions);renderRecords(stats);renderRivalries();renderGoalStats();renderSpecialActionStats();
+      renderProgression(stats,progressions);renderRecords(stats);renderRivalries();renderGoalStats();renderSpecialActionStats();populateBalanceSelects();renderWeeklyRecap();renderRadar();
       $('addPlayerButton').classList.toggle('hidden',!isAdmin());
       $('startMatchTop').classList.toggle('hidden',!isAdmin());
       $('createTournamentButton').classList.toggle('hidden',!isAdmin());
@@ -1297,6 +1349,96 @@
         toast(message);
       }
     }
+    function combinedPlayerRating(id,stats,weight){
+      const one=stats[id]?.['1v1']?.rating??1000, two=stats[id]?.['2v2']?.rating??1000;
+      return one*(weight/100)+two*(1-weight/100);
+    }
+    function generateBalancedTeams(){
+      const ids=[1,2,3,4].map(n=>$('balanceP'+n).value);
+      if(ids.some(id=>!id)||new Set(ids).size!==4){toast('Sélectionnez quatre joueurs différents.');return;}
+      const weight=Number($('balanceWeight').value),{stats}=deriveRatings();
+      const pairs=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]].map(pair=>{
+        const a=pair[0].map(i=>ids[i]),b=pair[1].map(i=>ids[i]);
+        const ra=a.reduce((s,id)=>s+combinedPlayerRating(id,stats,weight),0)/2;
+        const rb=b.reduce((s,id)=>s+combinedPlayerRating(id,stats,weight),0)/2;
+        return {a,b,ra,rb,gap:Math.abs(ra-rb)};
+      }).sort((x,y)=>x.gap-y.gap);
+      $('balanceResults').innerHTML='<div class="section-head"><h3>Compositions proposées</h3><span class="muted tiny">Du plus équilibré au moins équilibré</span></div>'+pairs.map((x,i)=>`<div class="balance-result"><div class="row" style="justify-content:space-between;margin-bottom:8px"><strong>${i===0?'Meilleur équilibre':`Alternative ${i}`}</strong><span class="muted tiny">Écart : ${Math.round(x.gap)} Elo</span></div><div class="balance-teams"><div class="balance-team blue"><strong style="color:#80aaff">Équipe bleue</strong><div>${escapeHtml(names(x.a))}</div><div class="tiny muted">Elo combiné : ${Math.round(x.ra)}</div></div><div class="balance-team red"><strong style="color:#ff9298">Équipe rouge</strong><div>${escapeHtml(names(x.b))}</div><div class="tiny muted">Elo combiné : ${Math.round(x.rb)}</div></div></div></div>`).join('');
+    }
+    function renderWeeklyRecap(){
+      const now=new Date();
+      const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const daysSinceMonday=(weekStart.getDay()+6)%7;
+      weekStart.setDate(weekStart.getDate()-daysSinceMonday);
+      const weekStartMs=weekStart.getTime();
+      const nowMs=now.getTime();
+      const dateOf=match=>{
+        const value=match.played_at||match.ended_at||match.started_at||'';
+        const time=Date.parse(value);
+        return Number.isFinite(time)?time:0;
+      };
+      const weekly=matches.filter(match=>{
+        const time=dateOf(match);
+        return time>=weekStartMs&&time<=nowMs;
+      }).sort((a,b)=>dateOf(a)-dateOf(b));
+      $('weeklyPeriod').textContent=`Du ${fmtDate(weekStart)} au ${fmtDate(now)} · semaine en cours`;
+      const root=$('weeklyRecap');
+      if(!weekly.length){
+        root.innerHTML='<div class="empty" style="grid-column:1/-1">Aucun match enregistré cette semaine pour le moment. Le récap se mettra à jour automatiquement après les prochains matchs.</div>';
+        return;
+      }
+      const playerMatches=new Map(),scorers=new Map(),wins=new Map(),eloChange=new Map(),active=new Set();
+      let totalPoints=0,totalAttributed=0;
+      for(const match of weekly){
+        const a=Array.isArray(match.team_a)?match.team_a:[],b=Array.isArray(match.team_b)?match.team_b:[];
+        const scoreA=Math.max(0,Number(match.score_a)||0),scoreB=Math.max(0,Number(match.score_b)||0);
+        totalPoints+=scoreA+scoreB;
+        [...a,...b].forEach(id=>{active.add(id);playerMatches.set(id,(playerMatches.get(id)||0)+1);});
+        if(scoreA>scoreB)a.forEach(id=>wins.set(id,(wins.get(id)||0)+1));
+        else if(scoreB>scoreA)b.forEach(id=>wins.set(id,(wins.get(id)||0)+1));
+        (Array.isArray(match.goal_events)?match.goal_events:[]).forEach(event=>{
+          if(!event.scorer_id)return;
+          scorers.set(event.scorer_id,(scorers.get(event.scorer_id)||0)+1);totalAttributed++;
+        });
+      }
+      const biggest=weekly.reduce((best,match)=>{
+        const gap=Math.abs((Number(match.score_a)||0)-(Number(match.score_b)||0));
+        return !best||gap>best.gap?{match,gap}:best;
+      },null);
+      const mostActive=[...playerMatches.entries()].sort((a,b)=>b[1]-a[1])[0];
+      const topScorer=[...scorers.entries()].sort((a,b)=>b[1]-a[1])[0];
+      const topWinner=[...wins.entries()].sort((a,b)=>b[1]-a[1])[0];
+      const cards=[
+        {label:'Matchs joués',value:weekly.length,detail:`${weekly.filter(m=>m.mode==='1v1').length} en 1v1 · ${weekly.filter(m=>m.mode==='2v2').length} en 2v2`},
+        {label:'Points inscrits',value:totalPoints,detail:'Total des scores de la semaine.'},
+        {label:'Joueurs actifs',value:active.size,detail:'Joueurs ayant participé à au moins un match.'},
+        {label:'Le plus actif',value:mostActive?playerById(mostActive[0])?.name||'Joueur inconnu':'—',detail:mostActive?`${mostActive[1]} participation${mostActive[1]>1?'s':''} cette semaine.`:'Aucune donnée.'},
+        {label:'Meilleur buteur',value:topScorer?playerById(topScorer[0])?.name||'Joueur inconnu':'—',detail:topScorer?`${topScorer[1]} action${topScorer[1]>1?'s':''} attribuée${topScorer[1]>1?'s':''}${totalAttributed?` sur ${totalAttributed}`:''}.`:'Pas encore de but attribué.'},
+        {label:'Plus large écart',value:biggest?`${biggest.match.score_a}–${biggest.match.score_b}`:'—',detail:biggest?`${names(biggest.match.team_a)} contre ${names(biggest.match.team_b)} · ${biggest.gap} point${biggest.gap>1?'s':''} d’écart.`:'Aucun match.'},
+        {label:'Le plus de victoires',value:topWinner?playerById(topWinner[0])?.name||'Joueur inconnu':'—',detail:topWinner?`${topWinner[1]} victoire${topWinner[1]>1?'s':''} cette semaine.`:'Aucune victoire.'}
+      ];
+      if(!totalAttributed)cards[4].detail='Aucune action individuelle attribuée cette semaine.';
+      root.innerHTML=cards.map(card=>`<article class="recap-card"><div class="recap-label">${escapeHtml(card.label)}</div><div class="recap-value">${escapeHtml(card.value)}</div><div class="recap-detail">${escapeHtml(card.detail)}</div></article>`).join('');
+    }
+
+    function renderRadar(){
+      const facts=[];const {stats}=deriveRatings();
+      if(matches.length){
+        const total=matches.length;facts.push({title:`${total} matchs ont été disputés`,detail:'Tous formats confondus.'});
+        const goals=matches.reduce((n,m)=>n+Math.max(0,Number(m.score_a)||0)+Math.max(0,Number(m.score_b)||0),0);facts.push({title:`${goals} points inscrits au total`,detail:'Somme des scores finaux enregistrés.'});
+        const longest=[...matches].sort((a,b)=>(Number(b.duration_seconds)||0)-(Number(a.duration_seconds)||0))[0];if(longest?.duration_seconds)facts.push({title:`Le match le plus long a duré ${formatDuration(longest.duration_seconds)}`,detail:`${names(longest.team_a)} contre ${names(longest.team_b)}.`});
+        const close=[...matches].sort((a,b)=>Math.abs((Number(a.score_a)||0)-(Number(a.score_b)||0))-Math.abs((Number(b.score_a)||0)-(Number(b.score_b)||0)))[0];if(close)facts.push({title:`Le match le plus serré s'est terminé sur ${close.score_a}–${close.score_b}`,detail:`${names(close.team_a)} contre ${names(close.team_b)}.`});
+        const scorerCounts=new Map();matches.forEach(m=>(m.goal_events||[]).forEach(e=>{if(e.scorer_id)scorerCounts.set(e.scorer_id,(scorerCounts.get(e.scorer_id)||0)+1)}));
+        const top=[...scorerCounts.entries()].sort((a,b)=>b[1]-a[1])[0];if(top)facts.push({title:`${playerById(top[0])?.name||'Un joueur'} mène avec ${top[1]} actions attribuées`,detail:'D’après les buts et actions spéciales enregistrés.'});
+      }
+      if(players.length){const leader=[...players].sort((a,b)=>(stats[b.id]?.['1v1']?.rating||1000)-(stats[a.id]?.['1v1']?.rating||1000))[0];facts.push({title:`${leader.name} est actuellement en tête du classement 1v1`,detail:`${Math.round(stats[leader.id]?.['1v1']?.rating||1000)} Elo.`});}
+      const el=$('radarFeed');if(!el)return;if(!facts.length){el.innerHTML='<div class="empty">Pas encore assez de données. Enregistrez quelques matchs pour découvrir les premiers faits.</div>';return;}
+      const shuffled=[...facts].sort(()=>Math.random()-.5).slice(0,Math.min(6,facts.length));el.innerHTML=shuffled.map(f=>`<div class="radar-fact"><strong>${escapeHtml(f.title)}</strong><span>${escapeHtml(f.detail)}</span></div>`).join('');
+    }
+    function populateBalanceSelects(){
+      for(let n=1;n<=4;n++){const el=$('balanceP'+n),old=el.value;el.innerHTML='<option value="">Choisir…</option>'+players.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');if(players.some(p=>p.id===old))el.value=old;}
+    }
+
     async function init(){
       if(!hasConfig||!auth||!db){
         setConnection('offline','Configuration requise');
@@ -1338,6 +1480,8 @@
     $('rivalryPlayerSelect').addEventListener('change',()=>{rivalryPlayerId=$('rivalryPlayerSelect').value;renderRivalries();});
     $('predictMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{predictMode=btn.dataset.mode;updatePredictor();}));
     ['pA1','pA2','pB1','pB2'].forEach(id=>$(id).addEventListener('change',()=>updatePredictor()));
+    $('balanceWeight').addEventListener('input',()=>{$('balanceWeightLabel').textContent=$('balanceWeight').value+' %';});
+    $('generateBalance').onclick=generateBalancedTeams;$('refreshRadar').onclick=renderRadar;
     $('adminButton').onclick=adminLogin;$('addPlayerButton').onclick=addPlayerModal;$('startMatchTop').onclick=()=>startMatchModal();$('startLiveButton').onclick=()=>startMatchModal();$('createTournamentButton').onclick=createTournamentModal;
     if(liveClockHandle)clearInterval(liveClockHandle);liveClockHandle=setInterval(updateLiveClock,1000);
     $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
