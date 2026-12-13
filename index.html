@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101214">
   <meta name="description" content="Ligue Fooballs — classements 1v1 et 2v2, suivi des matchs et pronostics en direct.">
   <title>Fooballs — Ligue</title>
-  <meta name="fooballs-version" content="chronometre-tournois-elo-cap-actions-speciales-mobile-v1">
+  <meta name="fooballs-version" content="chronometre-tournois-elo-cap-actions-speciales-mobile-goalie-v1">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <!-- Firebase browser configuration. Replace these six values with the config
        shown in Firebase Console > Project settings > Your apps > Web app.
@@ -448,7 +448,8 @@
       {type:'saute',label:'Sauté',short:'Sautés',points:2},
       {type:'saute_pisette',label:'Sauté de la pisette',short:'Sauté pisette',points:3},
       {type:'tete_pisette',label:'Tête pisette',short:'Têtes pisette',points:2},
-      {type:'saute_middle',label:'Sauté du middle',short:'Sautés du middle',points:5}
+      {type:'saute_middle',label:'Sauté du middle',short:'Sautés du middle',points:5},
+      {type:'du_goalie',label:'Du goalie',short:'Du goalie',points:2}
     ];
     const scoringAction = type => SCORING_ACTIONS.find(item=>item.type===type) || SCORING_ACTIONS[0];
     let progressionPlayerId = '', rivalryPlayerId = '';
