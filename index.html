@@ -319,7 +319,7 @@
     </nav>
 
     <section class="view active" id="view-rankings">
-      <div class="section-head"><div><h3>Classement des joueurs</h3><div class="muted tiny">Les classements Elo sont distincts pour chaque format.</div></div><div class="mode-switch" id="rankingMode"><button class="active" data-mode="1v1">1v1</button><button data-mode="2v2">2v2</button></div></div>
+      <div class="section-head"><div><h3>Classement des joueurs</h3><div class="muted tiny">Elo 1v1 et 2v2 séparés · K = 20 · écart pris en compte plafonné à 400 · la marge du score ne change pas l’Elo.</div></div><div class="mode-switch" id="rankingMode"><button class="active" data-mode="1v1">1v1</button><button data-mode="2v2">2v2</button></div></div>
       <div class="card" style="padding:5px 13px">
         <div class="table-wrap"><table><thead><tr><th>#</th><th>Joueur</th><th>Elo</th><th>V–D–N</th><th>Taux de victoire</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
         <div class="empty hidden" id="rankEmpty">Aucun joueur pour le moment.</div>
@@ -512,6 +512,13 @@
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const isAdmin = () => Boolean(user && userIsAdmin);
     const expected = (a,b) => 1 / (1 + Math.pow(10, (b-a)/400));
+    // Elo inspiré du classement FIDE : K fixe et écart de classement plafonné.
+    const ELO_K_FACTOR = 20;
+    const ELO_MAX_RATING_GAP = 400;
+    const expectedWithRatingCap = (a,b) => {
+      const gap = Math.max(-ELO_MAX_RATING_GAP, Math.min(ELO_MAX_RATING_GAP, a-b));
+      return 1 / (1 + Math.pow(10, -gap/400));
+    };
     const fmtDate = value => new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
     const elapsedSeconds = (start,end=Date.now()) => {
       const t=Date.parse(start||'');return Number.isFinite(t)?Math.max(0,Math.floor((end-t)/1000)):0;
@@ -571,20 +578,6 @@
       toast('Impossible de charger les données de la ligue.');
     }
 
-    function eloKForGoalCap(goalCap){
-      const cap=Math.max(1,Number(goalCap)||5);
-      if(cap<=3)return 25;
-      if(cap<=5)return 32;
-      if(cap<=7)return 35;
-      if(cap<=10)return 38;
-      return 40;
-    }
-    function goalMarginMultiplier(margin,goalCap){
-      if(!margin)return 1;
-      const cap=Math.max(1,Number(goalCap)||5);
-      return Math.min(1.25,1+0.25*(Math.abs(margin)/cap));
-    }
-
     function deriveRatings(){
       const stats={},progressions={};
       players.forEach(p=>{
@@ -607,10 +600,9 @@
         if(!a.length||!b.length)continue;
         const ra=a.reduce((s,x)=>s+x.rating,0)/a.length,rb=b.reduce((s,x)=>s+x.rating,0)/b.length;
         const scoreA=Number(m.score_a)||0,scoreB=Number(m.score_b)||0;
-        const expA=expected(ra,rb),actual=scoreA>scoreB?1:scoreA<scoreB?0:.5;
-        const margin=Math.abs(scoreA-scoreB),goalCap=Number(m.goal_cap)||5;
-        const kFactor=eloKForGoalCap(goalCap),mult=goalMarginMultiplier(margin,goalCap);
-        const delta=kFactor*(actual-expA)*mult;
+        const expA=expectedWithRatingCap(ra,rb),actual=scoreA>scoreB?1:scoreA<scoreB?0:.5;
+        // Le résultat (victoire/nul/défaite) compte ; la marge et le but cible n'amplifient plus le changement.
+        const delta=ELO_K_FACTOR*(actual-expA);
         teamA.forEach(id=>{
           const x=stats[id][m.mode];x.rating+=delta;x.gf+=scoreA;x.ga+=scoreB;x.matchesPlayed++;
           if(actual===1){x.wins++;x.currentWinStreak++;x.bestWinStreak=Math.max(x.bestWinStreak,x.currentWinStreak);}
@@ -1452,9 +1444,9 @@
         if(stopAdminWatch){stopAdminWatch();stopAdminWatch=null;}
         if(currentUser){
           stopAdminWatch=onSnapshot(doc(db,'admins',currentUser.uid),snapshot=>{
-            userIsAdmin=snapshot.exists();
+            userIsAdmin=snapshot.exists() && snapshot.data()?.role === 'admin';
             render();
-            if(!userIsAdmin)toast(`Connecté en tant que ${currentUser.email || 'ce compte Google'}, mais ce compte n’est pas déclaré comme administrateur. Vérifiez que le document admins/${currentUser.uid} existe dans Firestore.`);
+            if(!userIsAdmin)toast(`Connecté en tant que ${currentUser.email || 'ce compte Google'}, mais ce compte n’est pas administrateur. Vérifiez le document admins/${currentUser.uid} et son champ role = admin dans Firestore.`);
           },error=>{
             console.error('Admin permission check failed:',error.code,error.message,error);
             userIsAdmin=false;
