@@ -275,7 +275,19 @@
     @media(max-width:620px){.recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.balance-select-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:360px){.recap-grid{grid-template-columns:1fr}}
     @media(max-width:520px){.balance-teams{gap:6px}.balance-team{padding:8px;font-size:12px}}
-    </style>
+    
+    .live-player-list{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+    .live-player{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;font-size:12px;line-height:1.35}
+    .live-side.right .live-player{justify-content:center}
+    .role-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:20px;padding:2px 7px;font-size:9px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+    .role-badge.defenseur{color:#9fc4ff;border-color:#38537a;background:#172334}
+    .role-badge.attaquant{color:#f3c77a;border-color:#6a512a;background:#2a2114}
+    .role-swap-btn{margin-top:8px;min-height:32px;padding:6px 9px;font-size:10px}
+    .start-role-field{margin-top:-5px}
+    .start-role-field label{font-size:9px}
+    @media(max-width:600px){.live-player{font-size:11px;gap:5px}.role-swap-btn{width:100%;min-height:36px}}
+
+  </style>
 </head>
 <body>
   <main class="shell">
@@ -374,6 +386,12 @@
         <div class="special-stats-grid" id="specialStatsGrid"></div>
         <div class="empty hidden" id="specialStatsEmpty">Aucune action attribuée dans ce format pour le moment.</div>
         <p class="players-note">Le pentagone compare les volumes par type d’action avec la même échelle pour tous les joueurs. Les anciens buts sans type enregistré sont comptés comme des tirs classiques.</p>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="section-head"><div><h3>Statistiques par rôle · 2v2</h3><div class="muted tiny">Matchs disputés et buts attribués en défense ou en attaque.</div></div></div>
+        <div class="table-wrap"><table class="role-stats-table"><thead><tr><th>Joueur</th><th>Défenseur</th><th>Attaquant</th></tr></thead><tbody id="roleStatsRows"></tbody></table></div>
+        <div class="empty hidden" id="roleStatsEmpty">Aucun match 2v2 avec des rôles enregistrés pour le moment.</div>
+        <p class="players-note">Un match peut compter dans les deux rôles si les joueurs les ont échangés. Les buts sont attribués au rôle occupé au moment du but. Pour les anciens matchs sans historique des échanges, seule l’attribution de rôle disponible est utilisée.</p>
       </div>
     </section>
 
@@ -630,7 +648,7 @@
       $('statSingles').textContent=matches.filter(m=>m.mode==='1v1').length;
       $('statDoubles').textContent=matches.filter(m=>m.mode==='2v2').length;
       renderAdmin();renderLive();renderTournaments();renderRankings(stats);renderPlayers(stats);renderMatches(computed);updatePredictor(stats);
-      renderProgression(stats,progressions);renderRecords(stats);renderRivalries();renderGoalStats();renderSpecialActionStats();populateBalanceSelects();renderWeeklyRecap();renderRadar();
+      renderProgression(stats,progressions);renderRecords(stats);renderRivalries();renderGoalStats();renderSpecialActionStats();renderRoleStats();populateBalanceSelects();renderWeeklyRecap();renderRadar();
       $('addPlayerButton').classList.toggle('hidden',!isAdmin());
       $('startMatchTop').classList.toggle('hidden',!isAdmin());
       $('createTournamentButton').classList.toggle('hidden',!isAdmin());
@@ -669,7 +687,8 @@
         const side=event.team==='B'?'red':'blue';
         const elapsed=Number.isFinite(Number(event.elapsed_seconds))?formatDuration(event.elapsed_seconds):(event.scored_at&&match.started_at?formatDuration(elapsedSeconds(match.started_at,Date.parse(event.scored_at))):'');
         const action=scoringAction(event.type||'tir'),points=Number(event.points)||action.points;
-        return `<span class="goal-feed-item ${side}">${escapeHtml(player.name)} · ${escapeHtml(action.label)} (+${points} pt${points>1?'s':''}) · ${side==='blue'?'Bleu':'Rouge'}${elapsed?` <span class="goal-time">${elapsed}</span>`:''}</span>`;
+        const role=match.mode==='2v2'&&(event.role==='defenseur'||event.role==='attaquant')?` · ${roleText(event.role)}`:'';
+        return `<span class="goal-feed-item ${side}">${escapeHtml(player.name)}${role} · ${escapeHtml(action.label)} (+${points} pt${points>1?'s':''}) · ${side==='blue'?'Bleu':'Rouge'}${elapsed?` <span class="goal-time">${elapsed}</span>`:''}</span>`;
       }).filter(Boolean).join('');
       return `<div class="goal-feed"><strong>Buteurs</strong><div class="goal-feed-list">${items||'Aucun but attribué pour le moment.'}</div></div>`;
     }
@@ -744,13 +763,95 @@
       $('specialStatsEmpty').classList.toggle('hidden',players.length>0);
     }
 
+    function defaultPlayerRoles(mode,teamA,teamB){
+      const roles={};
+      if(mode!=='2v2')return roles;
+      if(teamA?.[0])roles[teamA[0]]='defenseur';
+      if(teamA?.[1])roles[teamA[1]]='attaquant';
+      if(teamB?.[0])roles[teamB[0]]='attaquant';
+      if(teamB?.[1])roles[teamB[1]]='defenseur';
+      return roles;
+    }
+    function livePlayerRoles(match){
+      if(match.mode!=='2v2')return {};
+      return {...defaultPlayerRoles(match.mode,match.team_a||[],match.team_b||[]),...(match.player_roles||{})};
+    }
+    function roleText(role){return role==='attaquant'?'ATTAQUANT':'DÉFENSEUR';}
+    function renderLiveTeamSide(teamIds,side,teamLabel,roleMap,right=false,showRoles=false){
+      const playersHtml=(teamIds||[]).map(id=>{
+        const player=playerById(id);
+        if(!showRoles)return `<div class="live-player"><span>${escapeHtml(player?.name||'Joueur inconnu')}</span></div>`;
+        const role=roleMap[id]==='attaquant'?'attaquant':'defenseur';
+        return `<div class="live-player"><span>${escapeHtml(player?.name||'Joueur inconnu')}</span><span class="role-badge ${role}">${roleText(role)}</span></div>`;
+      }).join('');
+      const swapButton=isAdmin()&&showRoles?`<button class="btn small ghost role-swap-btn" data-swap-roles="${side}">Échanger les rôles</button>`:'';
+      return `<div class="live-side ${right?'right':''}"><div class="side-tag ${side==='A'?'blue':'red'}">${teamLabel}</div><div class="live-team live-player-list">${playersHtml}</div>${swapButton}</div>`;
+    }
+
+    function renderMatchRoles(match){
+      if(match.mode!=='2v2')return '';
+      const roles=match.player_roles||{};
+      const teamLine=(ids)=> (ids||[]).map(id=>{
+        const role=roles[id];
+        const badge=role==='attaquant'||role==='defenseur'?`<span class="role-badge ${role}">${roleText(role)}</span>`:'<span class="muted">Rôle non renseigné</span>';
+        return `${escapeHtml(playerById(id)?.name||'Joueur inconnu')} ${badge}`;
+      }).join(' · ');
+      const swaps=Array.isArray(match.role_history)?match.role_history.filter(entry=>entry.side==='A'||entry.side==='B'):[];
+      const swapSummary=swaps.length?`<span>Échanges : bleu ${swaps.filter(entry=>entry.side==='A').length} · rouge ${swaps.filter(entry=>entry.side==='B').length}</span>`:'';
+      return `<div class="goal-summary role-summary"><span>Rôles finaux — Bleu : ${teamLine(match.team_a)} · Rouge : ${teamLine(match.team_b)}</span>${swapSummary}</div>`;
+    }
+
+    function renderRoleStats(){
+      const byPlayer=new Map(players.map(player=>[player.id,{player,defenseur:{matches:new Set(),goals:0},attaquant:{matches:new Set(),goals:0}}]));
+      for(const match of matches){
+        if(match.mode!=='2v2')continue;
+        const participants=[...(match.team_a||[]),...(match.team_b||[])];
+        const snapshots=Array.isArray(match.role_history)&&match.role_history.length?[...match.role_history].sort((a,b)=>(Date.parse(a.at||'')||0)-(Date.parse(b.at||'')||0)):[];
+        const rolesByPlayer=new Map();
+        const roleStates=snapshots.length?snapshots.map(item=>item.roles||{}):[match.player_roles||{}];
+        for(const roles of roleStates){
+          for(const id of participants){
+            const role=roles[id];
+            if(role==='defenseur'||role==='attaquant'){
+              if(!rolesByPlayer.has(id))rolesByPlayer.set(id,new Set());
+              rolesByPlayer.get(id).add(role);
+            }
+          }
+        }
+        for(const [id,roles] of rolesByPlayer){
+          const stats=byPlayer.get(id);if(!stats)continue;
+          for(const role of roles)stats[role].matches.add(match.id||`${match.played_at}-${id}`);
+        }
+        for(const event of Array.isArray(match.goal_events)?match.goal_events:[]){
+          const stats=byPlayer.get(event.scorer_id);if(!stats||!participants.includes(event.scorer_id))continue;
+          let role=event.role;
+          if(role!=='defenseur'&&role!=='attaquant'&&snapshots.length){
+            const when=Date.parse(event.scored_at||'');
+            const preceding=snapshots.filter(item=>!Number.isFinite(when)||!item.at||Date.parse(item.at)<=when).at(-1);
+            role=preceding?.roles?.[event.scorer_id];
+          }
+          if(role==='defenseur'||role==='attaquant')stats[role].goals++;
+        }
+      }
+      const rows=[...byPlayer.values()].filter(item=>item.defenseur.matches.size||item.attaquant.matches.size||item.defenseur.goals||item.attaquant.goals).sort((a,b)=>a.player.name.localeCompare(b.player.name));
+      $('roleStatsRows').innerHTML=rows.map(item=>{
+        const cell=role=>`${item[role].matches.size} match${item[role].matches.size>1?'s':''} · ${item[role].goals} but${item[role].goals>1?'s':''}`;
+        return `<tr><td class="player-name">${escapeHtml(item.player.name)}</td><td>${cell('defenseur')}</td><td>${cell('attaquant')}</td></tr>`;
+      }).join('');
+      $('roleStatsEmpty').classList.toggle('hidden',rows.length>0);
+    }
+
     function renderLive(){
       const root=$('liveContent');$('liveDot').className='dot'+(liveMatch?' live':'');
       if(!liveMatch){$('liveHeading').textContent='MATCH EN DIRECT';$('liveSub').textContent='';root.innerHTML='<div class="live-empty">Aucun match en cours.</div>';return;}
       $('liveHeading').textContent='MATCH EN DIRECT';$('liveSub').textContent=(liveMatch.mode||'').toUpperCase()+' · PREMIER À '+liveMatch.goal_cap;
       const a=names(liveMatch.team_a||[]),b=names(liveMatch.team_b||[]),reached=Math.max(liveMatch.score_a,liveMatch.score_b)>=liveMatch.goal_cap;
+      const roles=livePlayerRoles(liveMatch);
+      const showRoles=liveMatch.mode==='2v2';
+      const sideA=renderLiveTeamSide(liveMatch.team_a||[],'A','BLEU',roles,false,showRoles);
+      const sideB=renderLiveTeamSide(liveMatch.team_b||[],'B','ROUGE',roles,true,showRoles);
       const odds=livePrediction(liveMatch),pa=Math.round(odds.probabilityA*100),pb=100-pa;
-      root.innerHTML=`<div class="live-game"><div class="live-side"><div class="side-tag blue">BLEU</div><div class="live-team">${escapeHtml(a)}</div></div><div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">PREMIER À ${liveMatch.goal_cap} POINTS</div><div class="live-clock"><strong id="liveTimer">${formatDuration(elapsedSeconds(liveMatch.started_at))}</strong><span>durée du match</span></div></div><div class="live-side right"><div class="side-tag red">ROUGE</div><div class="live-team">${escapeHtml(b)}</div></div></div>
+      root.innerHTML=`<div class="live-game">${sideA}<div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">PREMIER À ${liveMatch.goal_cap} POINTS</div><div class="live-clock"><strong id="liveTimer">${formatDuration(elapsedSeconds(liveMatch.started_at))}</strong><span>durée du match</span></div></div>${sideB}</div>
       <div class="live-prediction"><div class="live-prediction-head">Pronostic en direct <span>Probabilité estimée selon l’Elo et le score actuel</span></div><div class="live-pred-grid"><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE BLEUE</div><div class="live-pred-value blue">${pa}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingA)}</div><div class="live-pred-bar"><span style="width:${pa}%"></span></div></div><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE ROUGE</div><div class="live-pred-value red">${pb}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingB)}</div><div class="live-pred-bar"><span style="width:${pb}%"></span></div></div></div><p class="live-pred-note">Estimation indicative, recalculée à chaque changement de score. Elle ne modélise pas séparément la possibilité d’un match nul.</p></div>
       ${renderLiveGoalFeed(liveMatch)}
       ${isAdmin()?`<div class="score-controls"><div class="control-team blue"><span class="control-name">BLEU · ${escapeHtml(a)}</span><div class="score-buttons"><button class="score-button blue" data-score="A" data-change="-1" aria-label="Retirer un point à l’équipe bleue">−</button><button class="score-button blue" data-score="A" data-change="1" aria-label="Ajouter un tir classique à l’équipe bleue">+</button><button class="special-goal-button" data-special="A" ${reached?'disabled':''}>Action spéciale</button></div></div><div class="control-team red"><span class="control-name">ROUGE · ${escapeHtml(b)}</span><div class="score-buttons"><button class="score-button red" data-score="B" data-change="-1" aria-label="Retirer un point à l’équipe rouge">−</button><button class="score-button red" data-score="B" data-change="1" aria-label="Ajouter un tir classique à l’équipe rouge">+</button><button class="special-goal-button" data-special="B" ${reached?'disabled':''}>Action spéciale</button></div></div></div>
@@ -759,6 +860,7 @@
       if(isAdmin()){
         root.querySelectorAll('[data-score]').forEach(btn=>btn.addEventListener('click',()=>changeScore(btn.dataset.score,Number(btn.dataset.change))));
         root.querySelectorAll('[data-special]').forEach(btn=>btn.addEventListener('click',()=>openSpecialActionModal(btn.dataset.special)));
+        root.querySelectorAll('[data-swap-roles]').forEach(btn=>btn.addEventListener('click',()=>swapLiveRoles(btn.dataset.swapRoles)));
         $('saveCap').onclick=saveCap;$('saveLive').onclick=saveLiveMatch;$('cancelLive').onclick=cancelLiveMatch;$('undoScore').onclick=undoLastScoreAction;
         root.querySelectorAll('[data-score="A"][data-change="1"],[data-score="B"][data-change="1"]').forEach(btn=>btn.disabled=reached);
       }
@@ -788,11 +890,13 @@
       const scorerSummary=goalEvents.map(event=>{
         const player=playerById(event.scorer_id);if(!player)return '';
         const elapsed=Number.isFinite(Number(event.elapsed_seconds))?formatDuration(event.elapsed_seconds):'';
-        return `${escapeHtml(player.name)}${elapsed?` (${elapsed})`:''}`;
+        const role=m.mode==='2v2'&&(event.role==='defenseur'||event.role==='attaquant')?` · ${event.role}`:'';
+        return `${escapeHtml(player.name)}${role}${elapsed?` (${elapsed})`:''}`;
       }).filter(Boolean).join(' · ');
       const scorerLine=scorerSummary?`<div class="goal-summary">Buts : ${scorerSummary}</div>`:'';
+      const roleLine=renderMatchRoles(m);
       const durationLine=Number.isFinite(Number(m.duration_seconds))?`<span>Durée : ${formatDuration(m.duration_seconds)}</span>`:'';
-      return `<div class="match-row"><div class="match-top"><span class="match-mode">${escapeHtml(m.mode)} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} ${durationLine}</span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div>${scorerLine}${actions}</div>`;
+      return `<div class="match-row"><div class="match-top"><span class="match-mode">${escapeHtml(m.mode)} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} ${durationLine}</span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div>${roleLine}${scorerLine}${actions}</div>`;
     }
     function bindMatchAdminActions(root){
       if(!isAdmin())return;
@@ -1010,10 +1114,10 @@
       // fixture context; ordinary start buttons must start a regular match.
       if(!tournamentContext || typeof tournamentContext.tournamentId!=='string' || typeof tournamentContext.fixtureId!=='string') tournamentContext=null;
       if(!canUse())return;if(liveMatch)return toast('Un match est déjà en cours.');if(players.length<2)return toast('Ajoutez au moins deux joueurs pour commencer.');
-      openModal(`<h3>Démarrer un match</h3><div class="sub">Choisissez les équipes et le score à atteindre. Vous pourrez modifier le score cible pendant le match.</div><div class="field"><label for="startMode">TYPE DE MATCH</label><select id="startMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="two-col"><div class="team-box"><h4 style="color:#73a4ff">ÉQUIPE BLEUE</h4><div class="field"><label>JOUEUR 1</label><select id="startA1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startA2Wrap"><label>JOUEUR 2</label><select id="startA2">${playerOptionsHtml()}</select></div></div><div class="team-box"><h4 style="color:#ff888e">ÉQUIPE ROUGE</h4><div class="field"><label>JOUEUR 1</label><select id="startB1">${playerOptionsHtml()}</select></div><div class="field hidden" id="startB2Wrap"><label>JOUEUR 2</label><select id="startB2">${playerOptionsHtml()}</select></div></div></div><div class="field" style="margin-top:13px;max-width:170px"><label for="startCap">SCORE À ATTEINDRE</label><input id="startCap" type="number" min="1" max="99" value="5"></div><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmStart">Démarrer le match</button></div>`);
+      openModal(`<h3>Démarrer un match</h3><div class="sub">Choisissez les équipes et définissez le score à atteindre.</div><div class="field"><label for="startMode">TYPE DE MATCH</label><select id="startMode"><option value="1v1">1v1</option><option value="2v2">2v2</option></select></div><div class="two-col"><div class="team-box"><h4 style="color:#73a4ff">ÉQUIPE BLEUE</h4><div class="field"><label for="startA1">JOUEUR 1</label><select id="startA1">${playerOptionsHtml()}</select></div><div class="field start-role-field"><label for="startA1Role">RÔLE — JOUEUR 1</label><select id="startA1Role"><option value="defenseur" selected>Défenseur</option><option value="attaquant">Attaquant</option></select></div><div class="hidden" id="startA2Wrap"><div class="field"><label for="startA2">JOUEUR 2</label><select id="startA2">${playerOptionsHtml()}</select></div><div class="field start-role-field"><label for="startA2Role">RÔLE — JOUEUR 2</label><select id="startA2Role"><option value="defenseur">Défenseur</option><option value="attaquant" selected>Attaquant</option></select></div></div></div><div class="team-box"><h4 style="color:#ff888e">ÉQUIPE ROUGE</h4><div class="field"><label for="startB1">JOUEUR 1</label><select id="startB1">${playerOptionsHtml()}</select></div><div class="field start-role-field"><label for="startB1Role">RÔLE — JOUEUR 1</label><select id="startB1Role"><option value="defenseur">Défenseur</option><option value="attaquant" selected>Attaquant</option></select></div><div class="hidden" id="startB2Wrap"><div class="field"><label for="startB2">JOUEUR 2</label><select id="startB2">${playerOptionsHtml()}</select></div><div class="field start-role-field"><label for="startB2Role">RÔLE — JOUEUR 2</label><select id="startB2Role"><option value="defenseur" selected>Défenseur</option><option value="attaquant">Attaquant</option></select></div></div></div></div><p class="hint" id="startRoleHint">En 2v2, chaque équipe doit avoir un attaquant et un défenseur. Les rôles pourront être échangés pendant le match.</p><div class="field" style="margin-top:13px;max-width:170px"><label for="startCap">SCORE À ATTEINDRE</label><input id="startCap" type="number" min="1" max="99" value="5"></div><div class="modal-actions"><button class="btn" id="cancelModal">Annuler</button><button class="btn primary" id="confirmStart">Démarrer le match</button></div>`);
       $('cancelModal').onclick=closeModal;
-      const update=()=>{const dbl=$('startMode').value==='2v2';$('startA2Wrap').classList.toggle('hidden',!dbl);$('startB2Wrap').classList.toggle('hidden',!dbl);};
-      $('startMode').onchange=update;
+      const update=()=>{const dbl=$('startMode').value==='2v2';$('startA2Wrap').classList.toggle('hidden',!dbl);$('startB2Wrap').classList.toggle('hidden',!dbl);$('modalContent').querySelectorAll('.start-role-field').forEach(field=>field.classList.toggle('hidden',!dbl));$('startRoleHint').classList.toggle('hidden',!dbl);};
+      $('startMode').onchange=update;update();
       if(tournamentContext){
         const tournament=tournaments.find(item=>item.id===tournamentContext.tournamentId);
         const fixture=tournament?.fixtures?.find(item=>item.id===tournamentContext.fixtureId);
@@ -1034,6 +1138,14 @@
         const cap=Number($('startCap').value);
         if(teamA.some(x=>!x)||teamB.some(x=>!x))return toast('Sélectionnez tous les joueurs.');
         if(!allUnique([...teamA,...teamB]))return toast('Un joueur ne peut être sélectionné qu’une seule fois.');
+        const playerRoles={};
+        if(mode==='2v2'){
+          playerRoles[teamA[0]]=$('startA1Role').value;
+          playerRoles[teamA[1]]=$('startA2Role').value;
+          playerRoles[teamB[0]]=$('startB1Role').value;
+          playerRoles[teamB[1]]=$('startB2Role').value;
+          if(playerRoles[teamA[0]]===playerRoles[teamA[1]]||playerRoles[teamB[0]]===playerRoles[teamB[1]])return toast('En 2v2, chaque équipe doit avoir un attaquant et un défenseur.');
+        }
         if(!Number.isInteger(cap)||cap<1||cap>99)return toast('Le score cible doit être compris entre 1 et 99.');
         await write(async()=>runTransaction(db,async tx=>{
           const ref=liveRef(),snap=await tx.get(ref);
@@ -1046,6 +1158,7 @@
           }
           const startedAt=new Date().toISOString();
           const liveData={mode,team_a:teamA,team_b:teamB,score_a:0,score_b:0,initial_goal_cap:cap,goal_cap:cap,goal_events:[],score_actions:[],started_at:startedAt,updated_at:startedAt};
+          if(mode==='2v2'){liveData.player_roles=playerRoles;liveData.role_history=[{at:startedAt,side:'start',roles:{...playerRoles}}];}
           if(tournamentContext){liveData.tournament_id=tournamentContext.tournamentId;liveData.tournament_fixture_id=tournamentContext.fixtureId;}
           tx.set(ref,liveData);
           if(tournamentSnap&&tournamentSnap.data().status==='upcoming')tx.update(tournamentRef,{status:'active',updated_at:startedAt});
@@ -1113,6 +1226,10 @@
           if(!scorerId||!teamIds.includes(scorerId))throw new Error('Le joueur choisi ne fait pas partie de cette équipe.');
           if(!actionInfo||actionInfo.points!==change)throw new Error('Type d’action spéciale ou valeur de points invalide.');
           const event={id:`goal-${action.id}`,team:side,scorer_id:scorerId,type:eventType,points:change,scored_at:nowIso,elapsed_seconds:elapsed};
+          if(current.mode==='2v2'){
+            const roles={...defaultPlayerRoles(current.mode,current.team_a||[],current.team_b||[]),...(current.player_roles||{})};
+            if(roles[scorerId]==='defenseur'||roles[scorerId]==='attaquant')event.role=roles[scorerId];
+          }
           goalEvents.push(event);action.goal_event_id=event.id;
         }
         scoreActions.push(action);
@@ -1188,6 +1305,30 @@
       }
       return {...tournament,fixtures,status:allDone?'completed':'active',champion,updated_at:result.played_at};
     }
+    async function swapLiveRoles(side){
+      if(!canUse()||!liveMatch)return;
+      if(liveMatch.mode!=='2v2')return toast('Les rôles existent uniquement en 2v2.');
+      const success=await write(async()=>runTransaction(db,async tx=>{
+        const ref=liveRef(),snap=await tx.get(ref);
+        if(!snap.exists())throw new Error('Le match en direct est terminé.');
+        const current=snap.data();
+        if(current.mode!=='2v2')throw new Error('Les rôles existent uniquement en 2v2.');
+        const teamIds=side==='A'?(current.team_a||[]):(current.team_b||[]);
+        if(teamIds.length!==2)throw new Error('Il faut deux joueurs dans cette équipe pour échanger les rôles.');
+        const roles={...defaultPlayerRoles(current.mode,current.team_a||[],current.team_b||[]),...(current.player_roles||{})};
+        const first=teamIds[0],second=teamIds[1];
+        const firstRole=roles[first]==='attaquant'?'attaquant':'defenseur';
+        const secondRole=roles[second]==='attaquant'?'attaquant':'defenseur';
+        roles[first]=secondRole;roles[second]=firstRole;
+        const changedAt=new Date().toISOString();
+        const roleHistory=Array.isArray(current.role_history)?[...current.role_history]:[];
+        if(!roleHistory.length)roleHistory.push({at:changedAt,side:'baseline',roles:{...roles}});
+        roleHistory.push({at:changedAt,side,roles:{...roles}});
+        tx.update(ref,{player_roles:roles,role_history:roleHistory,updated_at:changedAt});
+      }));
+      if(success)toast(`Rôles échangés pour l’équipe ${side==='A'?'bleue':'rouge'}.`);
+    }
+
     async function saveLiveMatch(){
       if(!canUse()||!liveMatch)return;
       const scoreA=liveMatch.score_a,scoreB=liveMatch.score_b;
@@ -1202,6 +1343,10 @@
           tournamentSnap=await tx.get(tournamentRef);
         }
         const matchData={mode:current.mode,team_a:current.team_a,team_b:current.team_b,score_a:current.score_a,score_b:current.score_b,initial_goal_cap:Number(current.initial_goal_cap)||Number(current.goal_cap)||5,goal_cap:Number(current.goal_cap)||5,goal_events:Array.isArray(current.goal_events)?current.goal_events:[],score_actions:Array.isArray(current.score_actions)?current.score_actions:[],started_at:current.started_at||null,ended_at:endedAt,duration_seconds:duration,played_at:endedAt};
+        if(current.mode==='2v2'){
+          matchData.player_roles={...defaultPlayerRoles(current.mode,current.team_a||[],current.team_b||[]),...(current.player_roles||{})};
+          matchData.role_history=Array.isArray(current.role_history)?current.role_history:[{at:current.started_at||endedAt,side:'start',roles:{...matchData.player_roles}}];
+        }
         if(current.tournament_id){matchData.tournament_id=current.tournament_id;matchData.tournament_fixture_id=current.tournament_fixture_id||null;}
         tx.set(matchRef,matchData);
         if(tournamentSnap?.exists()){
