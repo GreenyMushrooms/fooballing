@@ -256,6 +256,17 @@
     }
 
   
+    .elo-head-actions{align-items:center;justify-content:flex-end;flex-wrap:wrap}
+    .elo-info-section{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:12px;margin:10px 0}
+    .elo-info-section h4{font-size:12px;margin:0 0 7px}
+    .elo-info-section p{font-size:12px;color:var(--muted);margin:5px 0;line-height:1.5}
+    .elo-info-formula{display:block;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);background:#101418;border-radius:6px;padding:9px 10px;margin:7px 0;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#dce7f5}
+    .elo-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .elo-info-stat{border:1px solid var(--line);border-radius:7px;padding:10px;background:#14181c}
+    .elo-info-stat strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+    .elo-info-stat span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+    @media(max-width:620px){.elo-head-actions{width:100%;justify-content:space-between}.elo-head-actions .mode-switch{margin-bottom:0}.elo-info-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:380px){.elo-head-actions{align-items:stretch}.elo-head-actions #eloInfoButton{flex:1}.elo-head-actions .mode-switch{flex:1;justify-content:center}}
     #view-balance input[type=range]{accent-color:#80aaff;padding:0}
     .balance-result{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:13px;margin:10px 0}
     .balance-teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -286,6 +297,89 @@
     .start-role-field{margin-top:-5px}
     .start-role-field label{font-size:9px}
     @media(max-width:600px){.live-player{font-size:11px;gap:5px}.role-swap-btn{width:100%;min-height:36px}}
+
+  
+    /* Mobile-wide usability pass: larger touch targets, safer spacing, and compact layouts. */
+    .live-demi-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#171c21}
+    .live-demi-panel.charged{border-color:#80652f;background:#211d14}
+    .live-demi-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .live-demi-copy strong{font-size:12px;letter-spacing:.04em}
+    .live-demi-copy span{font-size:12px;color:var(--text)}
+    .live-demi-copy small{font-size:10px;color:var(--muted);line-height:1.35}
+    .demi-button{min-width:104px;min-height:42px;border-color:#80652f;background:#342915;color:#f5d894;white-space:nowrap}
+    .demi-button:hover{border-color:#c49b4c}
+    @media(max-width:720px){
+      html,body{max-width:100%;overflow-x:hidden}
+      .shell{width:100%;padding:12px 11px calc(28px + env(safe-area-inset-bottom));}
+      .topbar{align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px}
+      .top-actions{width:100%;justify-content:space-between;gap:8px}
+      .connection{font-size:11px}
+      .top-actions .btn{min-height:42px}
+      .intro{align-items:flex-start;margin:20px 0 14px}
+      .intro h2{font-size:22px}
+      .intro p{font-size:12px;line-height:1.4}
+      .stats{margin:14px 0 18px}
+      .stat{min-width:0;padding:9px 7px 9px 0}
+      .stat+.stat{padding-left:9px}
+      .stat .label{font-size:9px;letter-spacing:.04em}
+      .stat .value{font-size:19px}
+      .tabs{gap:17px;margin:17px 0 15px;padding:0 2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+      .tab{min-height:44px;padding:10px 0 11px;font-size:12px}
+      .card,.team-box,.record-card,.tournament-card,.special-stat-card{padding:12px;border-radius:10px}
+      .section-head{align-items:flex-start;flex-wrap:wrap;gap:8px}
+      .section-head h3{font-size:14px}
+      .btn{min-height:42px;padding:9px 11px}
+      .btn.small{min-height:38px;padding:7px 9px}
+      button,input,select{touch-action:manipulation}
+      .field input,.field select{min-height:46px;font-size:16px;padding:10px 11px}
+      .predict-grid,.two-col{grid-template-columns:1fr;gap:10px}
+      .balance-select-grid{grid-template-columns:1fr 1fr;gap:8px}
+      .probabilities{grid-template-columns:1fr 1fr;gap:8px}
+      .prob{padding:10px}
+      .prob-value{font-size:22px}
+      .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+      table{min-width:440px}
+      .match-row{padding:12px 0}
+      .match-teams{gap:7px;font-size:11px}
+      .match-bottom{font-size:10px;line-height:1.45}
+      .history-controls .field,.rivalry-toolbar .field{min-width:100%;max-width:none}
+      .live-card{padding:12px 10px;margin:12px 0 17px;border-radius:12px}
+      .live-demi-panel{align-items:stretch;gap:9px;padding:11px;flex-direction:column}
+      .demi-button{width:100%;min-height:46px}
+      .live-prediction{padding:11px}
+      .live-pred-value{font-size:22px}
+      .live-admin{gap:9px}
+      .live-admin .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      .live-admin .row .btn{min-height:44px;white-space:normal}
+      .cap-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;width:100%}
+      .cap-edit .field{min-width:0}
+      .live-clock strong{font-size:18px}
+      .modal-backdrop{align-items:flex-end;padding:0;}
+      .modal{width:100%;max-width:none;max-height:88svh;border-radius:16px 16px 0 0;padding:18px 14px calc(16px + env(safe-area-inset-bottom));border-bottom:0}
+      .modal h3{font-size:18px}
+      .modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+      .modal-actions .btn{flex:1;min-width:120px}
+      .scorer-options{grid-template-columns:1fr;gap:8px}
+      .scorer-option{min-height:48px}
+      .special-modal-grid{grid-template-columns:1fr 1fr;gap:8px}
+      .special-modal-action{min-height:62px;padding:10px}
+      .footer{font-size:9px;line-height:1.4}
+    }
+    @media(max-width:420px){
+      .shell{padding-left:9px;padding-right:9px}
+      .stats .value{font-size:17px}
+      .stat .label{font-size:8px}
+      .balance-select-grid{grid-template-columns:1fr 1fr}
+      .prob-value{font-size:20px}
+      .live-game{gap:8px}
+      .score-buttons{grid-template-columns:54px 54px minmax(0,1fr);gap:6px}
+      .score-button{min-height:48px;height:48px}
+      .special-goal-button{min-height:48px;white-space:normal;line-height:1.2}
+      .live-admin .row{grid-template-columns:1fr 1fr}
+      .live-admin .row #undoScore{grid-column:1/-1}
+      .match-teams{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+      .special-modal-grid{grid-template-columns:1fr}
+    }
 
   </style>
 </head>
@@ -331,7 +425,7 @@
     </nav>
 
     <section class="view active" id="view-rankings">
-      <div class="section-head"><div><h3>Classement des joueurs</h3><div class="muted tiny">Elo 1v1 et 2v2 séparés · K = 20 · écart pris en compte plafonné à 400 · la marge du score ne change pas l’Elo.</div></div><div class="mode-switch" id="rankingMode"><button class="active" data-mode="1v1">1v1</button><button data-mode="2v2">2v2</button></div></div>
+      <div class="section-head"><div><h3>Classement des joueurs</h3><div class="muted tiny">Elo 1v1 et 2v2 séparés · K = 20 · écart plafonné à 400 · Rouge : désavantage théorique de 15 Elo.</div></div><div class="row elo-head-actions"><button class="btn small ghost" id="eloInfoButton" type="button">Paramètres Elo</button><div class="mode-switch" id="rankingMode"><button class="active" data-mode="1v1">1v1</button><button data-mode="2v2">2v2</button></div></div></div>
       <div class="card" style="padding:5px 13px">
         <div class="table-wrap"><table><thead><tr><th>#</th><th>Joueur</th><th>Elo</th><th>V–D–N</th><th>Taux de victoire</th></tr></thead><tbody id="rankingRows"></tbody></table></div>
         <div class="empty hidden" id="rankEmpty">Aucun joueur pour le moment.</div>
@@ -529,14 +623,18 @@
 
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const isAdmin = () => Boolean(user && userIsAdmin);
-    const expected = (a,b) => 1 / (1 + Math.pow(10, (b-a)/400));
     // Elo inspiré du classement FIDE : K fixe et écart de classement plafonné.
     const ELO_K_FACTOR = 20;
     const ELO_MAX_RATING_GAP = 400;
+    // Le côté rouge est considéré comme légèrement plus difficile :
+    // son Elo effectif est abaissé de 15 points uniquement pour calculer l'attente de résultat.
+    const ELO_RED_SIDE_PENALTY = 15;
     const expectedWithRatingCap = (a,b) => {
       const gap = Math.max(-ELO_MAX_RATING_GAP, Math.min(ELO_MAX_RATING_GAP, a-b));
       return 1 / (1 + Math.pow(10, -gap/400));
     };
+    const expectedBlueVsRed = (blueRating,redRating) =>
+      expectedWithRatingCap(blueRating,redRating-ELO_RED_SIDE_PENALTY);
     const fmtDate = value => new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
     const elapsedSeconds = (start,end=Date.now()) => {
       const t=Date.parse(start||'');return Number.isFinite(t)?Math.max(0,Math.floor((end-t)/1000)):0;
@@ -558,6 +656,44 @@
     function setConnection(state,label){$('connectionDot').className='dot '+state;$('connectionText').textContent=label;}
     function openModal(html){$('modalContent').innerHTML=html;$('modalBackdrop').classList.add('open');}
     function closeModal(){$('modalBackdrop').classList.remove('open');$('modalContent').innerHTML='';}
+    function showEloInfo(){
+      const equalBlue=expectedBlueVsRed(1000,1000),equalRed=1-equalBlue;
+      const pct=value=>(value*100).toFixed(1).replace('.',',')+' %';
+      openModal(`<h3>Paramètres du calcul Elo</h3>
+        <div class="sub">Voici les règles réellement utilisées par les classements et les pronostics Fooballs.</div>
+        <div class="elo-info-grid">
+          <div class="elo-info-stat"><strong>${ELO_K_FACTOR}</strong><span>Facteur K · poids d’un match</span></div>
+          <div class="elo-info-stat"><strong>${ELO_MAX_RATING_GAP} Elo</strong><span>Écart maximum pris en compte</span></div>
+          <div class="elo-info-stat"><strong>${ELO_RED_SIDE_PENALTY} Elo</strong><span>Désavantage théorique du côté rouge</span></div>
+          <div class="elo-info-stat"><strong>1 000</strong><span>Classement initial par joueur et par format</span></div>
+        </div>
+        <div class="elo-info-section">
+          <h4>1. Probabilité attendue</h4>
+          <p>Le site compare l’Elo moyen des deux équipes. Pour tenir compte du côté rouge, son Elo est diminué de ${ELO_RED_SIDE_PENALTY} points uniquement dans ce calcul : son Elo réel n’est jamais modifié par ce handicap.</p>
+          <code class="elo-info-formula">Écart = limiter(Bleu Elo − (Rouge Elo − ${ELO_RED_SIDE_PENALTY}), −${ELO_MAX_RATING_GAP}, +${ELO_MAX_RATING_GAP})</code>
+          <code class="elo-info-formula">P(Bleu) = 1 / (1 + 10^(−(Bleu Elo − (Rouge Elo − ${ELO_RED_SIDE_PENALTY}))/400))</code>
+          <p>À Elo égal (1 000 contre 1 000), le pronostic donne environ <strong>${pct(equalBlue)} Bleu</strong> et <strong>${pct(equalRed)} Rouge</strong>. L’affichage arrondit à l’unité.</p>
+        </div>
+        <div class="elo-info-section">
+          <h4>2. Variation après le match</h4>
+          <p>Le résultat réel de l’équipe bleue vaut 1 pour une victoire, 0,5 pour un nul et 0 pour une défaite.</p>
+          <code class="elo-info-formula">Variation Bleu = K × (résultat réel Bleu − P(Bleu))</code>
+          <code class="elo-info-formula">Variation Rouge = − Variation Bleu</code>
+          <p>Exemple à Elo égal : une victoire rouge rapporte environ <strong>${(ELO_K_FACTOR*equalBlue).toFixed(2).replace('.',',')} Elo</strong> à Rouge. Une victoire bleue rapporte environ <strong>${(ELO_K_FACTOR*(1-equalBlue)).toFixed(2).replace('.',',')} Elo</strong> à Bleu.</p>
+        </div>
+        <div class="elo-info-section">
+          <h4>3. Ce qui compte — et ce qui ne compte pas</h4>
+          <p>• Les classements 1v1 et 2v2 sont calculés séparément.</p>
+          <p>• La marge du score, la durée du match, les Demi et les points bonus ne multiplient pas directement le changement Elo : seul le résultat victoire / nul / défaite compte.</p>
+          <p>• Les matchs sont recalculés dans l’ordre chronologique depuis l’historique. Modifier ou supprimer un ancien match peut donc changer les classements actuels.</p>
+          <p>• Le pronostic utilise cette même probabilité Elo, puis l’affiche comme une estimation sur deux issues (sans probabilité de nul séparée). En direct, le score actuel influence aussi le pronostic.</p>
+          <p>• Le taux de victoire affiché au classement est différent : (victoires + 0,5 × matchs nuls) ÷ matchs joués.</p>
+          <p>• Le handicap rouge s’applique à tout l’historique recalculé, y compris aux matchs déjà enregistrés.</p>
+        </div>
+        <p class="hint">Ce système est inspiré du principe Elo utilisé aux échecs, mais les paramètres sont propres à la ligue Fooballs et ne sont pas un classement FIDE officiel.</p>
+        <div class="modal-actions"><button class="btn primary" id="closeEloInfo">Fermer</button></div>`);
+      $('closeEloInfo').onclick=closeModal;
+    }
 
     function updateReadyState(name){
       readyStreams.add(name);
@@ -618,7 +754,7 @@
         if(!a.length||!b.length)continue;
         const ra=a.reduce((s,x)=>s+x.rating,0)/a.length,rb=b.reduce((s,x)=>s+x.rating,0)/b.length;
         const scoreA=Number(m.score_a)||0,scoreB=Number(m.score_b)||0;
-        const expA=expectedWithRatingCap(ra,rb),actual=scoreA>scoreB?1:scoreA<scoreB?0:.5;
+        const expA=expectedBlueVsRed(ra,rb),actual=scoreA>scoreB?1:scoreA<scoreB?0:.5;
         // Le résultat (victoire/nul/défaite) compte ; la marge et le but cible n'amplifient plus le changement.
         const delta=ELO_K_FACTOR*(actual-expA);
         teamA.forEach(id=>{
@@ -674,7 +810,7 @@
       // Heuristic: combine the pre-match Elo gap with the current score margin.
       // The score influence grows as either team approaches the target.
       const scoreInfluence=((Number(match.score_a)||0)-(Number(match.score_b)||0))*95*(1+1.25*progress);
-      const probabilityA=expected(ratingA+scoreInfluence/2,ratingB-scoreInfluence/2);
+      const probabilityA=expectedBlueVsRed(ratingA+scoreInfluence/2,ratingB-scoreInfluence/2);
       return {ratingA,ratingB,probabilityA,probabilityB:1-probabilityA};
     }
     function renderLiveGoalFeed(match){
@@ -688,7 +824,8 @@
         const elapsed=Number.isFinite(Number(event.elapsed_seconds))?formatDuration(event.elapsed_seconds):(event.scored_at&&match.started_at?formatDuration(elapsedSeconds(match.started_at,Date.parse(event.scored_at))):'');
         const action=scoringAction(event.type||'tir'),points=Number(event.points)||action.points;
         const role=match.mode==='2v2'&&(event.role==='defenseur'||event.role==='attaquant')?` · ${roleText(event.role)}`:'';
-        return `<span class="goal-feed-item ${side}">${escapeHtml(player.name)}${role} · ${escapeHtml(action.label)} (+${points} pt${points>1?'s':''}) · ${side==='blue'?'Bleu':'Rouge'}${elapsed?` <span class="goal-time">${elapsed}</span>`:''}</span>`;
+        const demiTag=Number(event.demi_bonus)>0?` · Demi +${Number(event.demi_bonus)}`:'';
+        return `<span class="goal-feed-item ${side}">${escapeHtml(player.name)}${role} · ${escapeHtml(action.label)} (+${points} pt${points>1?'s':''}${demiTag}) · ${side==='blue'?'Bleu':'Rouge'}${elapsed?` <span class="goal-time">${elapsed}</span>`:''}</span>`;
       }).filter(Boolean).join('');
       return `<div class="goal-feed"><strong>Buteurs</strong><div class="goal-feed-list">${items||'Aucun but attribué pour le moment.'}</div></div>`;
     }
@@ -851,8 +988,12 @@
       const sideA=renderLiveTeamSide(liveMatch.team_a||[],'A','BLEU',roles,false,showRoles);
       const sideB=renderLiveTeamSide(liveMatch.team_b||[],'B','ROUGE',roles,true,showRoles);
       const odds=livePrediction(liveMatch),pa=Math.round(odds.probabilityA*100),pb=100-pa;
+      const demiLevel=Math.max(0,Math.min(4,Number(liveMatch.demi_level)||0));
+      const nextClassicPoints=1+demiLevel;
+      const demiPanel=`<div class="live-demi-panel ${demiLevel?'charged':''}"><div class="live-demi-copy"><strong>${demiLevel?'Demi chargée':'Demi'}</strong><span>Prochain tir classique : <b>${nextClassicPoints} point${nextClassicPoints>1?'s':''}</b></span><small>${demiLevel?`Les actions spéciales ajoutent aussi ${demiLevel} point${demiLevel>1?'s':''} à leur valeur de base.`:'Les actions spéciales gardent leur valeur habituelle.'} La demi est consommée au prochain but.</small></div>${isAdmin()?`<button class="btn demi-button" id="activateDemi" ${reached?'disabled':''}>${demiLevel>=4?'Demi · 5 max':'Demi +1'}</button>`:''}</div>`;
       root.innerHTML=`<div class="live-game">${sideA}<div><div class="live-score"><span>${liveMatch.score_a}</span><span class="colon">:</span><span>${liveMatch.score_b}</span></div><div class="live-meta">PREMIER À ${liveMatch.goal_cap} POINTS</div><div class="live-clock"><strong id="liveTimer">${formatDuration(elapsedSeconds(liveMatch.started_at))}</strong><span>durée du match</span></div></div>${sideB}</div>
-      <div class="live-prediction"><div class="live-prediction-head">Pronostic en direct <span>Probabilité estimée selon l’Elo et le score actuel</span></div><div class="live-pred-grid"><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE BLEUE</div><div class="live-pred-value blue">${pa}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingA)}</div><div class="live-pred-bar"><span style="width:${pa}%"></span></div></div><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE ROUGE</div><div class="live-pred-value red">${pb}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingB)}</div><div class="live-pred-bar"><span style="width:${pb}%"></span></div></div></div><p class="live-pred-note">Estimation indicative, recalculée à chaque changement de score. Elle ne modélise pas séparément la possibilité d’un match nul.</p></div>
+      ${demiPanel}
+      <div class="live-prediction"><div class="live-prediction-head">Pronostic en direct <span>Probabilité estimée selon l’Elo et le score actuel</span></div><div class="live-pred-grid"><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE BLEUE</div><div class="live-pred-value blue">${pa}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingA)}</div><div class="live-pred-bar"><span style="width:${pa}%"></span></div></div><div class="live-pred-side"><div class="live-pred-label">ÉQUIPE ROUGE</div><div class="live-pred-value red">${pb}%</div><div class="live-pred-detail">Elo moyen : ${Math.round(odds.ratingB)}</div><div class="live-pred-bar"><span style="width:${pb}%"></span></div></div></div><p class="live-pred-note">Estimation indicative, recalculée à chaque changement de score. Le calcul tient aussi compte du désavantage théorique de ${ELO_RED_SIDE_PENALTY} Elo du côté rouge ; les matchs nuls ne sont pas modélisés séparément.</p></div>
       ${renderLiveGoalFeed(liveMatch)}
       ${isAdmin()?`<div class="score-controls"><div class="control-team blue"><span class="control-name">BLEU · ${escapeHtml(a)}</span><div class="score-buttons"><button class="score-button blue" data-score="A" data-change="-1" aria-label="Retirer un point à l’équipe bleue">−</button><button class="score-button blue" data-score="A" data-change="1" aria-label="Ajouter un tir classique à l’équipe bleue">+</button><button class="special-goal-button" data-special="A" ${reached?'disabled':''}>Action spéciale</button></div></div><div class="control-team red"><span class="control-name">ROUGE · ${escapeHtml(b)}</span><div class="score-buttons"><button class="score-button red" data-score="B" data-change="-1" aria-label="Retirer un point à l’équipe rouge">−</button><button class="score-button red" data-score="B" data-change="1" aria-label="Ajouter un tir classique à l’équipe rouge">+</button><button class="special-goal-button" data-special="B" ${reached?'disabled':''}>Action spéciale</button></div></div></div>
       <div class="live-admin"><div class="cap-edit"><div class="field"><label for="capInput">SCORE CIBLE</label><input id="capInput" type="number" min="1" max="99" value="${liveMatch.goal_cap}"></div><button class="btn small" id="saveCap">Modifier le score cible</button></div><div class="row"><button class="btn small undo-score" id="undoScore" ${Array.isArray(liveMatch.score_actions)&&liveMatch.score_actions.length?'':'disabled'}>↶ Annuler le dernier point</button><button class="btn danger small" id="cancelLive">Annuler le match</button><button class="btn primary small" id="saveLive">Enregistrer le match</button></div></div>
@@ -860,6 +1001,7 @@
       if(isAdmin()){
         root.querySelectorAll('[data-score]').forEach(btn=>btn.addEventListener('click',()=>changeScore(btn.dataset.score,Number(btn.dataset.change))));
         root.querySelectorAll('[data-special]').forEach(btn=>btn.addEventListener('click',()=>openSpecialActionModal(btn.dataset.special)));
+        const demiButton=$('activateDemi');if(demiButton)demiButton.onclick=activateDemi;
         root.querySelectorAll('[data-swap-roles]').forEach(btn=>btn.addEventListener('click',()=>swapLiveRoles(btn.dataset.swapRoles)));
         $('saveCap').onclick=saveCap;$('saveLive').onclick=saveLiveMatch;$('cancelLive').onclick=cancelLiveMatch;$('undoScore').onclick=undoLastScoreAction;
         root.querySelectorAll('[data-score="A"][data-change="1"],[data-score="B"][data-change="1"]').forEach(btn=>btn.disabled=reached);
@@ -890,13 +1032,16 @@
       const scorerSummary=goalEvents.map(event=>{
         const player=playerById(event.scorer_id);if(!player)return '';
         const elapsed=Number.isFinite(Number(event.elapsed_seconds))?formatDuration(event.elapsed_seconds):'';
-        const role=m.mode==='2v2'&&(event.role==='defenseur'||event.role==='attaquant')?` · ${event.role}`:'';
-        return `${escapeHtml(player.name)}${role}${elapsed?` (${elapsed})`:''}`;
+        const role=m.mode==='2v2'&&(event.role==='defenseur'||event.role==='attaquant')?` · ${roleText(event.role)}`:'';
+        const points=Number(event.points)||scoringAction(event.type||'tir').points;
+        const demi=Number(event.demi_bonus)>0?` · Demi +${Number(event.demi_bonus)}`:'';
+        return `${escapeHtml(player.name)}${role} (+${points}${demi})${elapsed?` (${elapsed})`:''}`;
       }).filter(Boolean).join(' · ');
       const scorerLine=scorerSummary?`<div class="goal-summary">Buts : ${scorerSummary}</div>`:'';
       const roleLine=renderMatchRoles(m);
+      const pendingDemi=Number(m.demi_level_at_end)>0?`<div class="goal-summary">Demi restée en attente à la fin : ${Number(m.demi_level_at_end)} charge${Number(m.demi_level_at_end)>1?'s':''} non utilisée${Number(m.demi_level_at_end)>1?'s':''}.</div>`:'';
       const durationLine=Number.isFinite(Number(m.duration_seconds))?`<span>Durée : ${formatDuration(m.duration_seconds)}</span>`:'';
-      return `<div class="match-row"><div class="match-top"><span class="match-mode">${escapeHtml(m.mode)} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} ${durationLine}</span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div>${roleLine}${scorerLine}${actions}</div>`;
+      return `<div class="match-row"><div class="match-top"><span class="match-mode">${escapeHtml(m.mode)} · ${fmtDate(m.played_at)}</span><span class="match-score">${m.score_a} : ${m.score_b}</span></div><div class="match-teams"><div class="match-team">${escapeHtml(names(m.team_a||[]))}</div><div class="versus">${win==='BLEU'?'Victoire de l’équipe bleue':win==='ROUGE'?'Victoire de l’équipe rouge':'Égalité'}</div><div class="match-team right">${escapeHtml(names(m.team_b||[]))}</div></div><div class="match-bottom"><span>${draw?'Match nul':`Vainqueur : ${escapeHtml(names(win==='BLEU'?m.team_a:m.team_b))}`} ${durationLine}</span><span>Bleu ${da} Elo · Rouge ${db} Elo</span></div>${roleLine}${scorerLine}${pendingDemi}${actions}</div>`;
     }
     function bindMatchAdminActions(root){
       if(!isAdmin())return;
@@ -921,9 +1066,9 @@
       const a=[$('pA1').value],b=[$('pB1').value];if(doubles){a.push($('pA2').value);b.push($('pB2').value);}
       const valid=a.every(Boolean)&&b.every(Boolean)&&allUnique([...a,...b]);
       if(!valid){$('chanceA').textContent='—';$('chanceB').textContent='—';$('teamARating').textContent='Choisissez des joueurs différents';$('teamBRating').textContent='Choisissez des joueurs différents';$('barA').style.width='50%';$('barB').style.width='50%';$('projectionNote').textContent=`Choisissez ${doubles?'quatre':'deux'} joueurs différents pour calculer un pronostic ${predictMode}.`;return;}
-      const ra=a.reduce((s,id)=>s+stats[id][predictMode].rating,0)/a.length,rb=b.reduce((s,id)=>s+stats[id][predictMode].rating,0)/b.length,p=expected(ra,rb),q=1-p,pa=Math.round(p*100),pb=100-pa;
+      const ra=a.reduce((s,id)=>s+stats[id][predictMode].rating,0)/a.length,rb=b.reduce((s,id)=>s+stats[id][predictMode].rating,0)/b.length,p=expectedBlueVsRed(ra,rb),q=1-p,pa=Math.round(p*100),pb=100-pa;
       $('chanceA').textContent=pa+'%';$('chanceB').textContent=pb+'%';$('teamARating').textContent=`Elo moyen ${predictMode} : ${Math.round(ra)}`;$('teamBRating').textContent=`Elo moyen ${predictMode} : ${Math.round(rb)}`;$('barA').style.width=pa+'%';$('barB').style.width=pb+'%';
-      $('projectionNote').textContent=`Selon le classement Elo ${predictMode}, sur 10 matchs similaires, l’équipe bleue devrait gagner environ ${Math.round(p*10)} matchs et l’équipe rouge environ ${Math.round(q*10)}. Il s’agit d’une estimation, pas d’une garantie.`;
+      $('projectionNote').textContent=`Selon l’Elo ${predictMode} et l’avantage de difficulté du côté rouge, sur 10 matchs similaires, l’équipe bleue devrait gagner environ ${Math.round(p*10)} matchs et l’équipe rouge environ ${Math.round(q*10)}. Estimation indicative, sans modélisation distincte des matchs nuls.`;
     }
 
     function setModeButtons(containerId,mode){
@@ -1157,7 +1302,7 @@
             if(!tournamentSnap.exists())throw new Error('Ce tournoi n’existe plus.');
           }
           const startedAt=new Date().toISOString();
-          const liveData={mode,team_a:teamA,team_b:teamB,score_a:0,score_b:0,initial_goal_cap:cap,goal_cap:cap,goal_events:[],score_actions:[],started_at:startedAt,updated_at:startedAt};
+          const liveData={mode,team_a:teamA,team_b:teamB,score_a:0,score_b:0,initial_goal_cap:cap,goal_cap:cap,demi_level:0,goal_events:[],score_actions:[],started_at:startedAt,updated_at:startedAt};
           if(mode==='2v2'){liveData.player_roles=playerRoles;liveData.role_history=[{at:startedAt,side:'start',roles:{...playerRoles}}];}
           if(tournamentContext){liveData.tournament_id=tournamentContext.tournamentId;liveData.tournament_fixture_id=tournamentContext.fixtureId;}
           tx.set(ref,liveData);
@@ -1173,6 +1318,29 @@
       catch(err){console.error(err);if(err?.code==='permission-denied')toast('Autorisation refusée. Vérifiez que votre compte est administrateur et que les règles Firestore sont publiées.');else toast(err.message||'Impossible d’enregistrer cette modification.');return false;}
       finally{writing=false;}
     }
+    async function activateDemi(){
+      if(!canUse()||!liveMatch)return;
+      let resultingPoints=1,didCharge=false;
+      const success=await write(async()=>runTransaction(db,async tx=>{
+        const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
+        const current=snap.data();
+        if(Math.max(Number(current.score_a)||0,Number(current.score_b)||0)>=Number(current.goal_cap||1))throw new Error('L’objectif est déjà atteint.');
+        const before=Math.max(0,Math.min(4,Number(current.demi_level)||0));
+        const after=Math.min(4,before+1);
+        resultingPoints=after+1;
+        if(after===before)return;
+        didCharge=true;
+        const now=new Date(),nowIso=now.toISOString();
+        const actions=Array.isArray(current.score_actions)?[...current.score_actions]:[];
+        actions.push({id:`${now.getTime()}-${Math.random().toString(36).slice(2,8)}`,side:'A',change:0,event_type:'demi',demi_before:before,demi_after:after,at:nowIso,elapsed_seconds:elapsedSeconds(current.started_at,now.getTime()),goal_event_id:null});
+        tx.update(ref,{demi_level:after,score_actions:actions,updated_at:nowIso});
+      }));
+      if(success){
+        if(didCharge)toast(`Demi activée : le prochain tir classique vaudra ${resultingPoints} point${resultingPoints>1?'s':''}.`);
+        else toast('Maximum atteint : le prochain tir classique vaut toujours 5 points.');
+      }
+    }
+
     async function changeScore(side,change){
       if(!canUse()||!liveMatch)return;
       if(change>0){
@@ -1201,7 +1369,8 @@
       const teamIds=side==='A'?(liveMatch.team_a||[]):(liveMatch.team_b||[]);
       const teamPlayers=teamIds.map(playerById).filter(Boolean);
       if(!teamPlayers.length)return toast('Aucun joueur valide dans cette équipe.');
-      openModal(`<h3>Ajouter une action spéciale</h3><div class="sub">Équipe ${side==='A'?'bleue':'rouge'} · Choisissez le joueur puis le type d’action.</div><div class="field"><label for="specialScorer">JOUEUR</label><select id="specialScorer">${teamPlayers.map(player=>`<option value="${escapeHtml(player.id)}">${escapeHtml(player.name)}</option>`).join('')}</select></div><div class="special-modal-grid">${SCORING_ACTIONS.filter(action=>action.type!=='tir').map(action=>`<button class="btn special-modal-action" data-special-type="${action.type}"><strong>${escapeHtml(action.label)}</strong><span>+${action.points} points</span></button>`).join('')}</div><div class="modal-actions"><button class="btn" id="cancelSpecial">Annuler</button></div>`);
+      const activeDemi=Math.max(0,Math.min(4,Number(liveMatch.demi_level)||0));
+      openModal(`<h3>Ajouter une action spéciale</h3><div class="sub">Équipe ${side==='A'?'bleue':'rouge'} · Choisissez le joueur puis le type d’action. ${activeDemi?`Demi active : +${activeDemi} point${activeDemi>1?'s':''}.`:''}</div><div class="field"><label for="specialScorer">JOUEUR</label><select id="specialScorer">${teamPlayers.map(player=>`<option value="${escapeHtml(player.id)}">${escapeHtml(player.name)}</option>`).join('')}</select></div><div class="special-modal-grid">${SCORING_ACTIONS.filter(action=>action.type!=='tir').map(action=>`<button class="btn special-modal-action" data-special-type="${action.type}"><strong>${escapeHtml(action.label)}</strong><span>${action.points} base${activeDemi?` + ${activeDemi} demi = ${action.points+activeDemi}`:''} point${action.points+activeDemi>1?'s':''}</span></button>`).join('')}</div><div class="modal-actions"><button class="btn" id="cancelSpecial">Annuler</button></div>`);
       $('cancelSpecial').onclick=closeModal;
       document.querySelectorAll('[data-special-type]').forEach(button=>button.onclick=()=>{
         const scorerId=$('specialScorer').value,action=scoringAction(button.dataset.specialType);
@@ -1214,18 +1383,26 @@
       if(!canUse()||!liveMatch)return;
       await write(async()=>runTransaction(db,async tx=>{
         const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
-        const current=snap.data(),key=side==='A'?'score_a':'score_b',next=Number(current[key])+change;
-        if(change>0&&Math.max(Number(current.score_a)||0,Number(current.score_b)||0)>=Number(current.goal_cap||1))throw new Error('Augmentez le score cible avant d’ajouter un point.');
+        const current=snap.data(),key=side==='A'?'score_a':'score_b';
+        const scoring=change>0;
+        if(scoring&&Math.max(Number(current.score_a)||0,Number(current.score_b)||0)>=Number(current.goal_cap||1))throw new Error('Augmentez le score cible avant d’ajouter un point.');
         const now=new Date(),nowIso=now.toISOString(),elapsed=elapsedSeconds(current.started_at,now.getTime());
         const goalEvents=Array.isArray(current.goal_events)?[...current.goal_events]:[];
         const scoreActions=Array.isArray(current.score_actions)?[...current.score_actions]:[];
-        const action={id:`${now.getTime()}-${Math.random().toString(36).slice(2,8)}`,side,change,scorer_id:scorerId||null,event_type:change>0?eventType:'ajustement',at:nowIso,elapsed_seconds:elapsed,goal_event_id:null};
-        if(change>0){
+        let effectiveChange=change,basePoints=0,demiBefore=0,actionInfo=null;
+        if(scoring){
           const teamIds=side==='A'?(current.team_a||[]):(current.team_b||[]);
-          const actionInfo=SCORING_ACTIONS.find(item=>item.type===eventType);
+          actionInfo=SCORING_ACTIONS.find(item=>item.type===eventType);
           if(!scorerId||!teamIds.includes(scorerId))throw new Error('Le joueur choisi ne fait pas partie de cette équipe.');
           if(!actionInfo||actionInfo.points!==change)throw new Error('Type d’action spéciale ou valeur de points invalide.');
-          const event={id:`goal-${action.id}`,team:side,scorer_id:scorerId,type:eventType,points:change,scored_at:nowIso,elapsed_seconds:elapsed};
+          basePoints=actionInfo.points;
+          demiBefore=Math.max(0,Math.min(4,Number(current.demi_level)||0));
+          effectiveChange=basePoints+demiBefore;
+        }
+        const next=(Number(current[key])||0)+effectiveChange;
+        const action={id:`${now.getTime()}-${Math.random().toString(36).slice(2,8)}`,side,change:effectiveChange,base_points:scoring?basePoints:null,demi_before:scoring?demiBefore:undefined,demi_after:scoring?0:undefined,scorer_id:scorerId||null,event_type:scoring?eventType:'ajustement',at:nowIso,elapsed_seconds:elapsed,goal_event_id:null};
+        if(scoring){
+          const event={id:`goal-${action.id}`,team:side,scorer_id:scorerId,type:eventType,points:effectiveChange,base_points:basePoints,demi_bonus:demiBefore,scored_at:nowIso,elapsed_seconds:elapsed};
           if(current.mode==='2v2'){
             const roles={...defaultPlayerRoles(current.mode,current.team_a||[],current.team_b||[]),...(current.player_roles||{})};
             if(roles[scorerId]==='defenseur'||roles[scorerId]==='attaquant')event.role=roles[scorerId];
@@ -1233,7 +1410,9 @@
           goalEvents.push(event);action.goal_event_id=event.id;
         }
         scoreActions.push(action);
-        tx.update(ref,{[key]:next,goal_events:goalEvents,score_actions:scoreActions,updated_at:nowIso});
+        const update={[key]:next,goal_events:goalEvents,score_actions:scoreActions,updated_at:nowIso};
+        if(scoring)update.demi_level=0;
+        tx.update(ref,update);
       }));
     }
     async function undoLastScoreAction(){
@@ -1241,20 +1420,27 @@
       const success=await write(async()=>runTransaction(db,async tx=>{
         const ref=liveRef(),snap=await tx.get(ref);if(!snap.exists())throw new Error('Le match en direct est terminé.');
         const current=snap.data(),actions=Array.isArray(current.score_actions)?[...current.score_actions]:[];
-        if(!actions.length)throw new Error('Aucun point à annuler.');
-        const action=actions.pop(),key=action.side==='A'?'score_a':'score_b';
+        if(!actions.length)throw new Error('Aucune action à annuler.');
+        const action=actions.pop();
         const goalEvents=Array.isArray(current.goal_events)?[...current.goal_events]:[];
-        if(action.change>0&&action.goal_event_id){
-          const index=goalEvents.findIndex(event=>event.id===action.goal_event_id);
-          if(index>=0)goalEvents.splice(index,1);
-        }else if(action.change<0&&action.removed_goal_event){
-          goalEvents.push(action.removed_goal_event);
-          goalEvents.sort((a,b)=>new Date(a.scored_at||0)-new Date(b.scored_at||0));
+        const update={goal_events:goalEvents,score_actions:actions,updated_at:new Date().toISOString()};
+        if(action.event_type==='demi'){
+          update.demi_level=Math.max(0,Math.min(4,Number(action.demi_before)||0));
+        }else{
+          const key=action.side==='A'?'score_a':'score_b';
+          if(action.change>0&&action.goal_event_id){
+            const index=goalEvents.findIndex(event=>event.id===action.goal_event_id);
+            if(index>=0)goalEvents.splice(index,1);
+            if(action.demi_before!==undefined)update.demi_level=Math.max(0,Math.min(4,Number(action.demi_before)||0));
+          }else if(action.change<0&&action.removed_goal_event){
+            goalEvents.push(action.removed_goal_event);
+            goalEvents.sort((a,b)=>new Date(a.scored_at||0)-new Date(b.scored_at||0));
+          }
+          update[key]=(Number(current[key])||0)-Number(action.change||0);
         }
-        const restored=Number(current[key])-Number(action.change||0);
-        tx.update(ref,{[key]:restored,goal_events:goalEvents,score_actions:actions,updated_at:new Date().toISOString()});
+        tx.update(ref,update);
       }));
-      if(success)toast('Dernière modification du score annulée.');
+      if(success)toast('Dernière action annulée.');
     }
     async function saveCap(){
       if(!canUse()||!liveMatch)return;
@@ -1342,7 +1528,7 @@
           tournamentRef=doc(db,'tournaments',current.tournament_id);
           tournamentSnap=await tx.get(tournamentRef);
         }
-        const matchData={mode:current.mode,team_a:current.team_a,team_b:current.team_b,score_a:current.score_a,score_b:current.score_b,initial_goal_cap:Number(current.initial_goal_cap)||Number(current.goal_cap)||5,goal_cap:Number(current.goal_cap)||5,goal_events:Array.isArray(current.goal_events)?current.goal_events:[],score_actions:Array.isArray(current.score_actions)?current.score_actions:[],started_at:current.started_at||null,ended_at:endedAt,duration_seconds:duration,played_at:endedAt};
+        const matchData={mode:current.mode,team_a:current.team_a,team_b:current.team_b,score_a:current.score_a,score_b:current.score_b,initial_goal_cap:Number(current.initial_goal_cap)||Number(current.goal_cap)||5,goal_cap:Number(current.goal_cap)||5,demi_level_at_end:Math.max(0,Math.min(4,Number(current.demi_level)||0)),goal_events:Array.isArray(current.goal_events)?current.goal_events:[],score_actions:Array.isArray(current.score_actions)?current.score_actions:[],started_at:current.started_at||null,ended_at:endedAt,duration_seconds:duration,played_at:endedAt};
         if(current.mode==='2v2'){
           matchData.player_roles={...defaultPlayerRoles(current.mode,current.team_a||[],current.team_b||[]),...(current.player_roles||{})};
           matchData.role_history=Array.isArray(current.role_history)?current.role_history:[{at:current.started_at||endedAt,side:'start',roles:{...matchData.player_roles}}];
@@ -1609,6 +1795,7 @@
     $('goalStatsMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{goalStatsMode=btn.dataset.mode;renderGoalStats();}));
     $('specialStatsMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{specialStatsMode=btn.dataset.mode;renderSpecialActionStats();}));
     $('rankingMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{rankingMode=btn.dataset.mode;renderRankings(deriveRatings().stats);}));
+    $('eloInfoButton').addEventListener('click',showEloInfo);
     $('progressMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{progressionMode=btn.dataset.mode;render();}));
     $('recordsMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{recordsMode=btn.dataset.mode;renderRecords(deriveRatings().stats);}));
     $('rivalryMode').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{rivalryMode=btn.dataset.mode;renderRivalries();}));
